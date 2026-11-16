@@ -8,6 +8,15 @@
 - [x] Checked the new photos and page layout in a browser at desktop and mobile sizes; no horizontal overflow was observed.
 - [x] Verified all referenced inner-page image files exist and both edited JavaScript files pass syntax checks.
 
+## SEO and mobile handoff pass, 2026-11-17
+
+- [x] Added route-specific SEO titles and descriptions for the approved homepage and all eleven inner pages.
+- [x] Added dynamic canonical, Open Graph, Twitter card, robots, and LocalBusiness JSON-LD metadata.
+- [x] Added root `robots.txt` and `sitemap.xml`; comparison directions are noindex and excluded from the sitemap.
+- [x] Mobile audit at 390 × 844 found one H1 per approved route, no horizontal overflow, and no failed loaded images after full-page scroll.
+- [x] Desktop audit at 1440 × 900 found one H1 per approved route and no horizontal overflow.
+- [x] Mobile navigation opens with 12 links, locks the page, and closes through the accessible Close menu control.
+
 ## Three-direction review, 2026-11-06
 
 - [x] Direction A's new four-technician hero uses all four supplied identity sheets as references. The earlier studio group photo now appears in a separate team section. Extra wave and sail-seam background graphics are scoped to A, and its three responsive screenshots were refreshed.

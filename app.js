@@ -37,6 +37,84 @@ function blogPage(page){return `<main id="main">${pageHero(page)}<section class=
 function reviewsPage(page){return `<main id="main">${pageHero(page)}<section class="section review-page"><div class="shell"><div class="section-heading"><span class="eyebrow">Customer voices</span><h2>What local homeowners say</h2></div><div class="reviews-grid" data-review-grid></div><div class="pagination"><button type="button" data-page-prev disabled>Previous</button><span data-page-label>Page 1</span><button type="button" data-page-next>Next</button></div></div></section>${closingCta()}</main>`}
 function areasPage(page){return `<main id="main">${pageHero(page)}<section class="section"><div class="shell area-layout"><div><span class="eyebrow">Local coverage</span><h2>Communities we serve</h2><p>From Mechanicville across the Capital Region, our team helps homeowners with heating, cooling, and plumbing.</p><div class="city-grid">${page.areas.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div><img src="${A}service-map.webp" alt="Map of Glamorgan service communities"></div></section>${closingCta()}</main>`}
 function contactPage(page){return `<main id="main">${pageHero(page)}<section class="section"><div class="shell contact-grid"><div><span class="eyebrow">Contact information</span><h2>We're here to help.</h2><p>Call us any time or use the request form to organize the details of your service need.</p><a class="contact-phone" href="tel:5187230392">(518) 723-0392</a><address><a class="address-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">1 Industrial Park Dr #10<br>Mechanicville, NY 12118<span>View on Google Maps</span></a></address><p>Office hours: 24/7</p></div><form class="contact-form" novalidate><h3>Request Service</h3><p>Complete the fields below. This local preview validates your details and provides a direct route to the live request page.</p><label>Name <input name="name" autocomplete="name" required></label><label>Email <input name="email" type="email" autocomplete="email" required></label><label>Phone <input name="phone" type="tel" autocomplete="tel" required></label><label>Service needed <select name="service" required><option value="">Choose a service</option>${services.map(s=>`<option>${s.name}</option>`).join('')}</select></label><label>How can we help? <textarea name="message" rows="5" required></textarea></label><button class="btn btn-navy" type="submit">Check Request Details</button><div class="form-status" role="status" aria-live="polite"></div></form></div></section></main>`}
+const siteOrigin='https://glamorgan-mock-up.vercel.app';
+const seoDescriptions={
+ '/':'24/7 heating, air conditioning, plumbing, ductless, and indoor air quality service for homes across New York’s Capital Region.',
+ '/ac-services/':'Air conditioning repair, installation, and maintenance from Glamorgan Heating & Cooling, serving Mechanicville and New York’s Capital Region.',
+ '/heating-services/':'Heating repair, installation, maintenance, furnaces, boilers, and heat pumps from Glamorgan Heating & Cooling in New York’s Capital Region.',
+ '/indoor-air-quality-services-in-clifton-park/':'Indoor air quality solutions including filtration, air purification, UV treatment, and humidity support for Capital Region homes.',
+ '/ductless-services/':'Ductless mini-split installation, repair, and maintenance for rooms, additions, and homes across New York’s Capital Region.',
+ '/plumbing-services/':'Residential plumbing repair, fixtures, pipe service, and water heater help from Glamorgan Heating & Cooling in Mechanicville, NY.',
+ '/other-hvac-services-in-clifton-park/':'Whole-home HVAC guidance and comfort upgrades from Glamorgan Heating & Cooling for homeowners across the Capital Region.',
+ '/hvac-promotions-in-clifton-park/':'Explore year-round HVAC service, equipment, and financing information from Glamorgan Heating & Cooling.',
+ '/hvac-blog/':'Practical heating, cooling, plumbing, ductless, and indoor air quality guidance from the Glamorgan Heating & Cooling team.',
+ '/reviews/':'Read customer stories from homeowners who trusted Glamorgan Heating & Cooling across New York’s Capital Region.',
+ '/service-areas/':'See the Capital Region communities served by Glamorgan Heating & Cooling for heating, cooling, plumbing, and indoor air quality.',
+ '/contact-us/':'Contact Glamorgan Heating & Cooling for 24/7 heating, cooling, plumbing, ductless, and indoor air quality service in Mechanicville, NY.'
+};
+const seoImages={
+ '/':'glamorgan-hero-crew-home.png',
+ '/ac-services/':'glamorgan-tech-ac-v2.png',
+ '/heating-services/':'glamorgan-tech-heating-v2.png',
+ '/indoor-air-quality-services-in-clifton-park/':'glamorgan-iaq-filter-reference.png',
+ '/ductless-services/':'glamorgan-ductless-indoor-reference.png',
+ '/plumbing-services/':'glamorgan-tech-plumbing-v2.png',
+ '/other-hvac-services-in-clifton-park/':'glamorgan-tech-ac.png',
+ '/hvac-promotions-in-clifton-park/':'glamorgan-tech-ac-v2.png',
+ '/hvac-blog/':'glamorgan-home-consultation-v2.png',
+ '/reviews/':'glamorgan-team-studio.png',
+ '/service-areas/':'service-map-branded.png',
+ '/contact-us/':'glamorgan-home-consultation-v2.png'
+};
+const seoTitles={
+ '/':'Glamorgan Heating & Cooling | HVAC, Plumbing & 24/7 Service',
+ '/ac-services/':'Air Conditioning Repair & Installation | Glamorgan Heating & Cooling',
+ '/heating-services/':'Heating Repair & Installation | Glamorgan Heating & Cooling',
+ '/indoor-air-quality-services-in-clifton-park/':'Indoor Air Quality Services | Glamorgan Heating & Cooling',
+ '/ductless-services/':'Ductless Mini-Split Services | Glamorgan Heating & Cooling',
+ '/plumbing-services/':'Plumbing Services | Glamorgan Heating & Cooling',
+ '/other-hvac-services-in-clifton-park/':'Other HVAC Services | Glamorgan Heating & Cooling',
+ '/hvac-promotions-in-clifton-park/':'HVAC Options & Promotions | Glamorgan Heating & Cooling',
+ '/hvac-blog/':'HVAC & Home Comfort Blog | Glamorgan Heating & Cooling',
+ '/reviews/':'Customer Reviews | Glamorgan Heating & Cooling',
+ '/service-areas/':'Service Areas | Glamorgan Heating & Cooling',
+ '/contact-us/':'Contact Glamorgan Heating & Cooling | Request Service'
+};
+function upsertMeta(attribute,name,content){let el=document.head.querySelector(`meta[${attribute}="${name}"]`);if(!el){el=document.createElement('meta');el.setAttribute(attribute,name);document.head.append(el)}el.setAttribute('content',content)}
+function upsertLink(rel,href){let el=document.head.querySelector(`link[rel="${rel}"]`);if(!el){el=document.createElement('link');el.rel=rel;document.head.append(el)}el.href=href}
+function setSEO(currentPath,page){
+  const title=seoTitles[currentPath]||`${page?.title||'Glamorgan Heating & Cooling'} | Glamorgan Heating & Cooling`;
+  const description=seoDescriptions[currentPath]||'Local heating, cooling, plumbing, and indoor air quality service from Glamorgan Heating & Cooling.';
+  const canonical=`${siteOrigin}${currentPath==='/'?'':currentPath}`;
+  const image=`${siteOrigin}/assets/images/${seoImages[currentPath]||'glamorgan-hero-crew-home.png'}`;
+  document.title=title;
+  upsertMeta('name','description',description);
+  upsertMeta('name','robots',currentPath.startsWith('/direction-')?'noindex,follow':'index,follow,max-image-preview:large');
+  upsertMeta('property','og:title',title);
+  upsertMeta('property','og:description',description);
+  upsertMeta('property','og:url',canonical);
+  upsertMeta('property','og:image',image);
+  upsertMeta('name','twitter:title',title);
+  upsertMeta('name','twitter:description',description);
+  upsertMeta('name','twitter:image',image);
+  upsertLink('canonical',canonical);
+  const oldSchema=document.getElementById('page-schema');if(oldSchema)oldSchema.remove();
+  const schema={
+    '@context':'https://schema.org',
+    '@type':'HVACBusiness',
+    '@id':`${siteOrigin}/#business`,
+    name:'Glamorgan Heating & Cooling',
+    url:siteOrigin+'/',
+    telephone:'+1-518-723-0392',
+    image:image,
+    priceRange:'$$',
+    address:{'@type':'PostalAddress',streetAddress:'1 Industrial Park Dr #10',addressLocality:'Mechanicville',addressRegion:'NY',postalCode:'12118',addressCountry:'US'},
+    areaServed:['Mechanicville','Albany','Saratoga','Troy','Schenectady','Clifton Park','Rensselaer County','New York Capital Region'],
+    sameAs:['https://www.facebook.com/GlamorganHeatingCoolingAndPlumbing/','https://www.instagram.com/glamorganhvac/'],
+    openingHours:'Mo-Su 00:00-23:59'
+  };
+  const script=document.createElement('script');script.id='page-schema';script.type='application/ld+json';script.textContent=JSON.stringify(schema);document.head.append(script);
+}
 const path=window.location.pathname.endsWith('/')?window.location.pathname:window.location.pathname+'/';
 const page=data.pages.find(p=>p.path===path);
 const isHome=path==='/'||/^\/direction-[abc]\/$/.test(path);
@@ -44,7 +122,7 @@ const direction=path==='/direction-b/'?'b':path==='/direction-c/'?'c':'a';
 const content=isHome?renderDirection(direction,data,services,icon,esc):!page?`<main id="main" class="shell not-found"><h1>Page not found</h1><a href="/">Return home</a></main>`:renderInnerPage(page);
 document.querySelector('#app').innerHTML=`<div class="gh-page ${isHome?'direction-'+direction:'inner-page'}">${renderHomeHeader()}${content}${renderHomeFooter()}</div>`;
 if(isHome&&direction==='a'){const pageRoot=document.querySelector('.gh-page.direction-a');const curtain=document.createElement('div');curtain.className='intro-curtain';curtain.setAttribute('aria-hidden','true');curtain.innerHTML='<div class="intro-curtain-mark"><img src="/assets/images/glamorgan-sailboat-logo-transparent.png" alt=""></div>';pageRoot.classList.add('intro-pending');document.body.classList.add('intro-lock');document.body.append(curtain);const finish=()=>{curtain.classList.add('is-done');pageRoot.classList.remove('intro-pending');pageRoot.classList.add('intro-complete');document.body.classList.remove('intro-lock');window.setTimeout(()=>curtain.remove(),1100)};if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else window.setTimeout(finish,1500)}
-document.title=isHome?'Glamorgan Heating & Cooling | HVAC, Plumbing & 24/7 Service':(page?.title||'Home')+' | Glamorgan Heating & Cooling';
+setSEO(path,page);
 document.querySelectorAll('.gh-footer-logo img,.gh-logo img').forEach(img=>{img.src='/assets/images/glamorgan-sailboat-logo-transparent.png'});
 const menu=document.querySelector('.mobile-menu'),scrim=document.querySelector('.drawer-scrim');
 menu.inert=true;

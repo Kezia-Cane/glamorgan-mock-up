@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /direction-a/
+Disallow: /direction-b/
+Disallow: /direction-c/
+
+Sitemap: https://glamorgan-mock-up.vercel.app/sitemap.xml

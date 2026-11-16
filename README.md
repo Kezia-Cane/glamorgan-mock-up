@@ -18,6 +18,8 @@ See `assets/README.md` for the active image and font inventory. Original live-pa
 
 The inner service pages use reference-based Glamorgan technician photos in their heroes, content sections, and related-service cards. The former empty gradient image panels and generic technician photos were removed.
 
+SEO handoff files are included at the project root: `robots.txt` excludes the comparison directions, `sitemap.xml` lists the approved homepage and eleven crawlable pages, and the app writes route-specific title, description, canonical, Open Graph, Twitter, and LocalBusiness schema metadata. The canonical host is the current Vercel mockup URL and should be replaced with the WordPress production domain during migration.
+
 The homepage header displays an enlarged sailboat crest. The top banner and footer link to Glamorgan's Facebook and Instagram profiles. Header, footer, and contact phone links use click-to-call; displayed business addresses open Glamorgan's Google Maps listing.
 
 ## Current limitations

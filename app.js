@@ -134,4 +134,23 @@ document.addEventListener('keydown',e=>{if(!menu.classList.contains('open'))retu
 if(isHome)setupHome(data.reviews,esc);
 if(page?.reviews){let index=0;const size=5;function show(){document.querySelector('[data-review-grid]').innerHTML=page.reviews.slice(index*size,(index+1)*size).map(reviewCard).join('');document.querySelector('[data-page-label]').textContent=`Page ${index+1} of ${Math.ceil(page.reviews.length/size)}`;document.querySelector('[data-page-prev]').disabled=index===0;document.querySelector('[data-page-next]').disabled=(index+1)*size>=page.reviews.length}document.querySelector('[data-page-prev]').addEventListener('click',()=>{index--;show()});document.querySelector('[data-page-next]').addEventListener('click',()=>{index++;show()});show()}
 if(page?.contact){const form=document.querySelector('.contact-form');form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('.form-status');if(!form.reportValidity()){status.textContent='Please complete the required fields.';return}status.innerHTML='Your details are ready to send. This local preview cannot submit a request. Please call <a href="tel:5187230392">(518) 723-0392</a> or <a href="https://www.glamorgan-hvac.com/contact-us/">open the live request page</a>.'})}
-if(isHome&&direction==='a'){const revealTargets=[...document.querySelectorAll('.gh-page.direction-a .gh-services,.gh-page.direction-a .gh-about,.gh-page.direction-a .gh-work,.gh-page.direction-a .gh-process,.gh-page.direction-a .gh-team-feature,.gh-page.direction-a .gh-reviews,.gh-page.direction-a .gh-areas,.gh-page.direction-a .concept-consult,.gh-page.direction-a .gh-final,.gh-page.direction-a .gh-footer')];revealTargets.forEach((el,index)=>{el.classList.add('scroll-reveal');el.style.setProperty('--reveal-delay',`${Math.min(index*45,260)}ms`)});document.querySelectorAll('.gh-page.direction-a .gh-service-row,.gh-page.direction-a .gh-work-grid figure,.gh-page.direction-a .gh-process li,.gh-page.direction-a .gh-areas li').forEach((el,index)=>{el.classList.add('scroll-reveal-child');el.style.setProperty('--reveal-delay',`${Math.min(index*45,320)}ms`)});if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -8%'});document.querySelectorAll('.gh-page.direction-a .scroll-reveal,.gh-page.direction-a .scroll-reveal-child').forEach(el=>observer.observe(el))}else document.querySelectorAll('.gh-page.direction-a .scroll-reveal,.gh-page.direction-a .scroll-reveal-child').forEach(el=>el.classList.add('is-visible'))}
+function setupScrollReveal(){
+  const root=document.querySelector('.gh-page');
+  if(!root)return;
+  const sectionSelector=isHome
+    ? '.gh-services,.gh-about,.gh-work,.gh-process,.gh-team-feature,.gh-reviews,.gh-areas,.concept-consult,.gh-final,.gh-footer'
+    : '.ip-features,.ip-story,.ip-related,.ip-editorial,.ip-more-section,.ip-contact,.ip-closing,.gh-footer';
+  const childSelector=isHome
+    ? '.gh-service-row,.gh-work-grid figure,.gh-process li,.gh-areas li,.pathway-grid a'
+    : '.ip-feature-grid>div,.ip-story-photo,.ip-related-grid a,.ip-article-grid article,.ip-detail-grid details,.reviews-grid .review-card';
+  const sections=[...root.querySelectorAll(sectionSelector)];
+  sections.forEach((el,index)=>{el.classList.add('scroll-reveal');el.style.setProperty('--reveal-delay',`${Math.min(index*45,260)}ms`)});
+  [...root.querySelectorAll(childSelector)].forEach((el,index)=>{el.classList.add('scroll-reveal-child');el.style.setProperty('--reveal-delay',`${Math.min(index*45,320)}ms`)});
+  const targets=[...root.querySelectorAll('.scroll-reveal,.scroll-reveal-child')];
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){targets.forEach(el=>el.classList.add('is-visible'));return}
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -8%'});
+    targets.forEach(el=>observer.observe(el));
+  }else targets.forEach(el=>el.classList.add('is-visible'));
+}
+setupScrollReveal();

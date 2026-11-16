@@ -17,6 +17,13 @@
 - [x] Desktop audit at 1440 × 900 found one H1 per approved route and no horizontal overflow.
 - [x] Mobile navigation opens with 12 links, locks the page, and closes through the accessible Close menu control.
 
+## Whole-site visual polish pass, 2026-11-17
+
+- [x] Extended the Harbor Editorial background language to every interior route with restrained sail-seam, harbor-wave, crest-ring, and gold-rule details.
+- [x] Added shared IntersectionObserver scroll reveals to all inner-page sections and cards, while preserving the homepage curtain handoff and reduced-motion fallback.
+- [x] Added subtle image lift/zoom interactions and verified the visual treatment at desktop and 390 × 844 mobile widths.
+- [x] Smoke-tested all twelve approved routes with no failed image paths, console warnings, or horizontal overflow at the tested viewports.
+
 ## Three-direction review, 2026-11-06
 
 - [x] Direction A's new four-technician hero uses all four supplied identity sheets as references. The earlier studio group photo now appears in a separate team section. Extra wave and sail-seam background graphics are scoped to A, and its three responsive screenshots were refreshed.
@@ -61,7 +68,7 @@ The homepage was rebuilt and recaptured at 1440 × 900, 768 × 1024, and 390 × 
 - The public Direction A page no longer exposes the internal concept selector; branded crest and linework backgrounds now fill the hero, map, consultation, and footer whitespace.
 - The consultation scene now shows a tablet-based HVAC explanation, and the footer uses the supplied sailboat logo enlarged with non-overlapping linework decoration.
 - The consultation background is now a dark Sea Teal gradient rather than pale/white, and the transparent sailboat PNG removes the logo's black background in the header and footer.
-- Direction A scroll reveals and image hover motion are scoped to the selected home direction; Direction B/C and inner pages remain static, with reduced-motion fallbacks verified.
+- Direction A's curtain and hero choreography remain intact; shared scroll reveals and image hover motion now carry the same brand language across Direction B/C previews and all eleven inner pages, with reduced-motion fallbacks verified.
 - Direction A includes a centered-logo intro curtain that unlocks the page and triggers the hero entrance sequence on completion; the curtain and hero motion are skipped for reduced-motion users.
 - The curtain handoff visibly animates the utility bar, navbar, hero title, text, buttons, image, proof line, and location card; all settle to full opacity after the sequence.
 - No horizontal overflow was observed on any route at the three target widths.

@@ -16,7 +16,7 @@ Home, Air Conditioning, Heating, Indoor Air Quality, Ductless, Plumbing, Other S
 
 See `assets/README.md` for the active image and font inventory. Original live-page captures remain in `reference-screenshots/` as historical comparison material. New homepage captures are in `final-screenshots/` at 1440 × 900, 768 × 1024, and 390 × 844 CSS pixels. `PRODUCT.md` and `HOMEPAGE-DIRECTION.md` record the Impeccable context and design direction; `DESIGN.md` records the implemented homepage design system. See `CHECKLIST.md` for verification results.
 
-The inner service pages use reference-based Glamorgan technician photos in their heroes, content sections, and related-service cards. The former empty gradient image panels and generic technician photos were removed.
+The inner service pages use reference-based Glamorgan technician photos in their heroes, content sections, and related-service cards. The former empty gradient image panels and generic technician photos were removed. Every route now shares the Harbor Editorial polish: subtle sail-seam and harbor-wave linework, crest-inspired rings, coordinated section surfaces, and calm scroll-reveal motion with a reduced-motion fallback.
 
 SEO handoff files are included at the project root: `robots.txt` excludes the comparison directions, `sitemap.xml` lists the approved homepage and eleven crawlable pages, and the app writes route-specific title, description, canonical, Open Graph, Twitter, and LocalBusiness schema metadata. The canonical host is the current Vercel mockup URL and should be replaced with the WordPress production domain during migration.
 

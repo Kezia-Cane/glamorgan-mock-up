@@ -20,3 +20,12 @@
 .contact-grid address .address-link{color:var(--ink);text-decoration:none}
 .contact-grid address .address-link span{color:var(--teal)}
 @media(max-width:700px){.utility{display:block}.utility .shell{min-height:34px}.utility-location{display:none}.utility-right{width:100%;justify-content:space-between;gap:10px}.utility-social{gap:10px}.utility-social a{font-size:.7rem}.utility-right>a:last-child{font-size:.72rem;white-space:nowrap}}
+
+/* Shared motion language: every route uses the same calm, editorial reveal. */
+.gh-page .scroll-reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .72s ease,transform .72s cubic-bezier(.22,.61,.36,1);transition-delay:var(--reveal-delay,0ms)}
+.gh-page .scroll-reveal.is-visible{opacity:1;transform:none}
+.gh-page .scroll-reveal-child{opacity:0;transform:translate3d(0,16px,0);transition:opacity .58s ease,transform .58s cubic-bezier(.22,.61,.36,1);transition-delay:var(--reveal-delay,0ms)}
+.gh-page .scroll-reveal-child.is-visible{opacity:1;transform:none}
+.gh-page .scroll-reveal img,.gh-page .scroll-reveal-child img{transition:transform 1s cubic-bezier(.22,.61,.36,1)}
+.gh-page .scroll-reveal:hover img,.gh-page .scroll-reveal-child:hover img{transform:scale(1.025)}
+@media(prefers-reduced-motion:reduce){.gh-page .scroll-reveal,.gh-page .scroll-reveal-child{opacity:1;transform:none;transition:none}.gh-page .scroll-reveal img,.gh-page .scroll-reveal-child img{transition:none}}

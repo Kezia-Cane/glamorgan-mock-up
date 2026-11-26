@@ -14,6 +14,8 @@ Home, Air Conditioning, Heating, Indoor Air Quality, Ductless, Plumbing, Other S
 
 ## Visual assets and review
 
+The homepage photo refresh is awaiting visual approval. Open `http://127.0.0.1:4173/` for the responsive homepage and `http://127.0.0.1:4173/review/home-photo-contact-sheet.html` for the six proposed character-reference photos. `REBRAND-IMAGE-PLAN.md` records the photo plan. The inner pages now use the refreshed photos. This pass has not been applied to WordPress.
+
 See `assets/README.md` for the active image and font inventory. Original live-page captures remain in `reference-screenshots/` as historical comparison material. New homepage captures are in `final-screenshots/` at 1440 × 900, 768 × 1024, and 390 × 844 CSS pixels. `PRODUCT.md` and `HOMEPAGE-DIRECTION.md` record the Impeccable context and design direction; `DESIGN.md` records the implemented homepage design system. See `CHECKLIST.md` for verification results.
 
 The inner service pages use reference-based Glamorgan technician photos in their heroes, content sections, and related-service cards. The former empty gradient image panels and generic technician photos were removed. Every route now shares the Harbor Editorial polish: subtle sail-seam and harbor-wave linework, crest-inspired rings, coordinated section surfaces, and calm scroll-reveal motion with a reduced-motion fallback.
@@ -26,3 +28,5 @@ The homepage header displays an enlarged sailboat crest. The top banner and foot
 
 The contact form needs a real WordPress or service endpoint before publication. Service-page copy was adapted from the captured live content and needs a final client editorial review. The generated technicians should receive a human identity check against the four reference sheets before publication. This static build is a design and implementation reference for later editable Elementor reconstruction, not a WordPress installation.
 # glamorgan-mock-up
+
+Whole-site refresh: all active routes now use the new cream/navy uniform photos. Shared brand-surfaces.css adds canvas grain, compass motifs and cream/teal/navy surfaces. See review/whole-site-replacements.md. WordPress pages remain unchanged.

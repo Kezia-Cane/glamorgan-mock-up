@@ -155,3 +155,16 @@
 @keyframes nav-drop-in{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
 @keyframes hero-item-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.direction-a.intro-pending .gh-utility,.direction-a.intro-pending .gh-header,.direction-a.intro-pending .concept-a-copy h1,.direction-a.intro-pending .concept-a-copy>p,.direction-a.intro-pending .concept-actions,.direction-a.intro-pending .concept-proof,.direction-a.intro-pending .concept-a-photo,.direction-a.intro-pending .concept-area{opacity:1;transform:none}.direction-a.intro-complete .gh-utility,.direction-a.intro-complete .gh-header,.direction-a.intro-complete .concept-a-copy h1,.direction-a.intro-complete .concept-a-copy>p,.direction-a.intro-complete .concept-actions,.direction-a.intro-complete .concept-proof,.direction-a.intro-complete .concept-a-photo,.direction-a.intro-complete .concept-area{animation:none}}
+
+/* Homepage review: carry the nautical board into the surfaces around the new portraits. */
+.direction-a .gh-hero{background:radial-gradient(circle at 9% 80%,#e6a52e16 0 18%,transparent 36%),linear-gradient(112deg,#fff8e8 0 65%,#e7efeb 65%)}
+.direction-a .gh-hero::after{background:url('/assets/graphics/harbor-wave-lines.svg') left bottom/contain no-repeat;opacity:.25}
+.direction-a .gh-services{background:radial-gradient(circle at 87% 14%,#39aeb80d 0 18%,transparent 35%),linear-gradient(140deg,#fffdf7,#f7f2e4)}
+.direction-a .gh-work{background:linear-gradient(112deg,#f5f8f5 0 58%,#e5efeb 58%)}
+.direction-a .gh-reviews{background:linear-gradient(90deg,#061b3af0,#061b3acd),url('/assets/images/glamorgan-ocean-brand-background.jpg') center 66%/cover no-repeat;color:#fff}
+.direction-a .gh-reviews::before{background:url('/assets/graphics/sail-seam-lines.svg') right top/contain no-repeat;opacity:.16}
+.direction-a .gh-final{background:linear-gradient(90deg,#061b3af0,#061b3acb),url('/assets/images/glamorgan-ocean-brand-background.jpg') center 76%/cover no-repeat}
+.direction-a .gh-final::before{right:0;bottom:0;width:34%;height:100%;aspect-ratio:auto;background:url('/assets/graphics/harbor-wave-lines.svg') right bottom/contain no-repeat;opacity:.17}
+.direction-a .concept-consult{background:radial-gradient(circle at 8% 96%,#39aeb829 0 12%,transparent 31%),linear-gradient(135deg,#0b4657 0%,#176774 58%,#2a8390 100%)}
+@media(max-width:800px){.direction-a .gh-work{background:linear-gradient(150deg,#f5f8f5,#e5efeb)}.direction-a .gh-reviews{background-position:center bottom}.direction-a .gh-final{background-position:center 72%}}
+@media(max-width:600px){.direction-a .gh-hero{background:linear-gradient(155deg,#fff8e8 0 57%,#e7efeb 57%)}.direction-a .gh-reviews{background-position:55% bottom}.direction-a .gh-final{background-position:60% 75%}.direction-a .gh-final::before{width:70%;opacity:.12}}

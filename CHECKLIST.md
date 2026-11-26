@@ -1,5 +1,18 @@
 # Build and review checklist
 
+## New character and nautical homepage proposal, 2026-11-22
+
+- [x] Inspected Mike, Nick, Tylor and Christian reference sheets and the two supplied brand images.
+- [x] Replaced all Direction A technician photo placements with six new generated scenes, including two distinct four-person portraits.
+- [x] Kept the approved service-area map, logos, favicon and icons.
+- [x] Converted new image assets to JPEG quality 88 for a smaller local preview; the image-generation originals remain outside the web root.
+- [x] Added selective ocean artwork and additional cream, teal, navy and wave-line surfaces to Direction A.
+- [x] Prepared a page-by-page image and background plan and a local six-photo contact sheet.
+- [x] Checked homepage JavaScript syntax, desktop and mobile rendering, working image paths, and horizontal overflow in the local browser.
+- [ ] Client visual review of the six proposed faces, uniforms, realism and homepage layout.
+- [ ] After approval: replace inner-page photos, extend refined backgrounds, run desktop/tablet/mobile QA on every route, and refresh final captures.
+- [ ] After explicit approval of completed local work: commit/push/deploy if requested. Keep WordPress unchanged in this pass.
+
 ## Inner-page photo pass, 2026-11-12
 
 - [x] Replaced the generic Indoor Air Quality and Ductless hero technician with distinct generated photos based on the supplied character reference sheets.
@@ -85,3 +98,5 @@ The homepage was rebuilt and recaptured at 1440 × 900, 768 × 1024, and 390 × 
 - Connect the request form to a real endpoint.
 - Review all service claims, financing terms, customer quotations, and address with the client. Confirm the published phone number remains current before launch.
 - Rebuild as editable Elementor content through the agreed WordPress workflow, then repeat browser checks on the live build.
+
+2026-11-22 whole-site pass: all 12 routes checked at requested desktop/tablet/mobile viewports for horizontal overflow, old rendered image references and failed completed images; none found. Lazy images and detailed visual review still require a complete scroll pass. New photo likenesses remain subject to client review.

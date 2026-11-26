@@ -1,0 +1,16 @@
+/* Shared nautical surfaces: canvas, compass, ocean and brass. */
+.gh-page{--brand-grain:url('/assets/graphics/canvas-grain.svg');--brand-compass:url('/assets/graphics/compass-rose.svg');background:#f5e8c9}
+.gh-page .gh-hero,.gh-page .ip-hero{background-image:var(--brand-grain),linear-gradient(112deg,#f5e8c9 0 65%,#bcdedb 65%)}
+.gh-page .gh-services,.gh-page .ip-story,.gh-page .ip-editorial,.gh-page .ip-more-section{background-image:var(--brand-grain),linear-gradient(125deg,#f5e8c9,#e9d8b4);background-color:#f5e8c9}
+.gh-page .gh-work,.gh-page .ip-story-tint,.gh-page .ip-related{background-image:var(--brand-grain),linear-gradient(120deg,#c9e0d9,#aad1ce);background-color:#c9e0d9}
+.gh-page .gh-process,.gh-page .gh-areas{background-image:var(--brand-grain),linear-gradient(110deg,#e7d8b6,#f5e8c9);background-color:#f5e8c9}
+.gh-page .gh-about,.gh-page .concept-consult,.gh-page .ip-features{background-image:var(--brand-grain),linear-gradient(120deg,#104558,#1e717b);background-color:#104558;color:#fff}
+.gh-page .ip-features h2,.gh-page .ip-features p{color:#fff}
+.gh-page .gh-reviews,.gh-page .gh-final,.gh-page .ip-closing{background:linear-gradient(90deg,#061b3aeb,#061b3ab8),url('/assets/images/glamorgan-ocean-brand-background.jpg') center 75%/cover;color:#fff;border-top:3px solid #e6a52e}
+.gh-page .gh-footer{background-image:var(--brand-grain),linear-gradient(120deg,#061b3a,#104558);background-color:#061b3a}
+.gh-page .ip-hero::before,.gh-page .gh-hero::before,.gh-page .gh-services::before{background:var(--brand-compass) center/contain no-repeat;opacity:.18}
+.gh-page .ip-story::after{content:"";position:absolute;right:-65px;bottom:-80px;width:260px;height:260px;background:var(--brand-compass) center/contain no-repeat;opacity:.12;pointer-events:none}
+.gh-page .ip-story{position:relative;isolation:isolate;overflow:hidden}.gh-page .ip-story>.gh-container{position:relative;z-index:1}
+.gh-page .ip-editorial .ip-article-grid article,.gh-page .ip-detail-grid details{background:#fff5db;border-color:#bca56c}
+.gh-page .gh-team-feature-copy{position:relative;inset:auto;transform:none;width:100%;max-width:none;padding:32px max(24px,calc((100vw - 1320px)/2));background:linear-gradient(110deg,#061b3a,#104558)}
+@media(max-width:600px){.gh-page .ip-hero::before,.gh-page .gh-hero::before{opacity:.12}.gh-page .ip-story::after{width:180px;height:180px;right:-80px}}

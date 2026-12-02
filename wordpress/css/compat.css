@@ -1,0 +1,85 @@
+/* compat layer: adapts the mockup CSS to Elementor's classic section / column / widget markup.
+   Only rules inside .gh-page apply, and the whole stylesheet loads only on the redesign drafts. */
+
+/* Elementor's wrappers do not take part in layout: a section's children behave like the section's own children. */
+.gh-page .elementor-container,
+.gh-page .elementor-column,
+.gh-page .elementor-widget-wrap{display:contents!important}
+:where(.gh-page .elementor-section){position:relative;width:100%}
+.gh-page .elementor-section{padding:0;margin:0;min-height:0}
+.gh-page .elementor-element.elementor-widget{margin:0;padding:0}
+.gh-page .elementor-widget-wrap>.elementor-element{width:auto;max-width:none}
+.gh-page .elementor-widget-wrap>.elementor-section{width:auto}
+.gh-page .elementor-widget-container{margin:0;padding:0}
+.gh-page .elementor-section.elementor-inner-section{margin:0;padding:0}
+
+/* headings, text and images: neutralize the kit's defaults, the mockup rules supply the real look */
+.gh-page .elementor-widget-text-editor{color:inherit;font:inherit}
+.gh-page .elementor-widget-heading .elementor-heading-title{margin:0;padding:0;font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;text-transform:inherit;font-style:inherit}
+.gh-page .elementor-widget-image img{max-width:100%;height:auto;border:0;border-radius:0;box-shadow:none}
+.gh-page .elementor-widget-image a{display:block}
+.gh-page .elementor-widget-text-editor p:last-child{margin-bottom:revert-layer}
+
+/* html widgets that only carry assets or small markup */
+.rd-loader{display:none}
+.gh-page .elementor-widget-html{width:auto}
+
+/* links drawn as arrows: the mockup's inline arrow becomes a mask (no inline svg inside editable text) */
+.rd-arrow-after::after{content:"";display:inline-block;flex:none;width:18px;height:18px;margin-left:12px;background:currentColor;-webkit-mask:url(/wp-content/uploads/gh-redesign/assets/graphics/arrow-right.svg) center/contain no-repeat;mask:url(/wp-content/uploads/gh-redesign/assets/graphics/arrow-right.svg) center/contain no-repeat;vertical-align:-3px}
+
+/* a card that is a whole link: a labelled link covers it */
+.rd-linked{position:relative}
+.rd-cover{position:absolute;inset:0;z-index:2;display:block}
+.rd-cover:focus-visible{outline:3px solid #0877a8;outline-offset:-3px}
+.rd-cover-widget{position:static!important}
+body:not(.elementor-editor-active) .gh-page .rd-cover-widget,body:not(.elementor-editor-active) .gh-page .rd-cover-widget>.elementor-widget-container{display:contents}
+
+/* accordion widgets look like the mockup's <details> rows */
+.gh-page .rd-details .elementor-toggle{border:0}
+.gh-page .rd-details .elementor-toggle-item{border:0;margin:0}
+.gh-page .rd-details .elementor-tab-title{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0;margin:0;cursor:pointer;background:none;color:inherit;border:0;line-height:inherit;font-size:inherit;font-weight:inherit}
+.gh-page .rd-details .elementor-toggle-icon{display:none}
+.gh-page .rd-plus .elementor-tab-title::after{content:"\FF0B";flex:none;color:#236d72;font-weight:700}
+.gh-page .rd-plus .elementor-tab-title.elementor-active::after{content:"\2212"}
+/* the browser's own disclosure triangle, as on the mockup's plain <summary> */
+.gh-page .rd-marker .elementor-tab-title{display:block}
+.gh-page .rd-marker .elementor-tab-title::before{content:"\25B8\00a0";}
+.gh-page .rd-marker .elementor-tab-title.elementor-active::before{content:"\25BE\00a0"}
+.gh-page .rd-marker .elementor-toggle-title{display:inline}
+.gh-page .rd-details .elementor-tab-content{padding:0;border:0;background:none;color:inherit}
+.gh-page .rd-details .elementor-tab-content p{margin:0 0 1em}
+
+.gh-page .rd-details .elementor-toggle-title{color:inherit;font:inherit;text-decoration:none;flex:1 1 auto}
+.gh-page .rd-details .elementor-tab-title::-webkit-details-marker{display:none}
+
+/* An unlinked image widget stands in for a bare <img>: its wrappers step out of layout so the mockup's
+   figure/img sizing (height:100%, object-fit, grid placement) applies to the image itself.
+   Not in the editor, where Elementor needs the widget box for its handles. */
+body:not(.elementor-editor-active) .gh-page .elementor-widget-image:not(:has(a)),
+body:not(.elementor-editor-active) .gh-page .elementor-widget-image:not(:has(a))>.elementor-widget-container{display:contents!important}
+.gh-page .rd-details .elementor-toggle-icon{display:none!important}
+
+/* the theme sets the root size to 93.75%; the mockup's rem values assume 16px (this file only loads on the redesign drafts) */
+html:is(:root,#gh-rd){font-size:100%}
+
+/* the kit styles every button and field (shadow, colour, padding); inside the drafts they start from the browser
+   defaults again and the mockup rules (which outrank these) supply the look */
+.gh-page :is(button,input,select,textarea),
+.gh-page :is(button,input,select,textarea):is(:hover,:focus,:active){all:revert}
+
+/* a linked image widget stands in for <a><img></a>: the widget box is the link box */
+body:not(.elementor-editor-active) .gh-page .elementor-widget-image:has(a)>.elementor-widget-container{display:contents}
+.gh-page .elementor-widget-image:has(a)>.elementor-widget-container>a{display:block;width:100%;height:100%}
+
+/* Text, heading and HTML widgets: their wrappers step out of layout so each element sits in its parent's flex/grid
+   exactly as in the mockup (Elementor's editor keeps the boxes for its handles). */
+body:not(.elementor-editor-active) .gh-page :is(.elementor-widget-text-editor,.elementor-widget-heading:not(.crm-form-title),.elementor-widget-html:not(.rd-loader)),
+body:not(.elementor-editor-active) .gh-page :is(.elementor-widget-text-editor,.elementor-widget-heading:not(.crm-form-title),.elementor-widget-html:not(.rd-loader))>.elementor-widget-container,
+body:not(.elementor-editor-active) .gh-page .rd-line{display:contents!important}
+
+/* the theme's body typography (weight 500, smoothing) would be inherited; the mockup assumes browser defaults */
+.gh-page{font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
+
+/* the theme's base element styles (address/list/table margins, italics...) go back to browser defaults inside the
+   drafts, as in the mockup; the mockup's own rules outrank this reset */
+.gh-page :is(address,dl,dt,dd,pre,hr,table,caption,th,td,cite,small,sub,sup,mark,code,kbd,abbr,blockquote,figure,figcaption,ul,ol,li){all:revert}

@@ -1,0 +1,82 @@
+/* Google reviews: Home section and Reviews page (reviews.js, reviews-config.js).
+   Cards keep each review's text exactly as imported; line breaks are preserved with white-space:pre-line. */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- Rating summary (links to the Google listing) ---------- */
+.rv-summary{display:inline-flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:14px 20px;border:1px solid;text-decoration:none;font-family:'DM Sans',Arial,sans-serif;line-height:1.25;transition:background .2s,border-color .2s}
+.rv-summary-brand{font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+.rv-summary-score{font-family:'Libre Baskerville',Georgia,serif;font-size:2.3rem;line-height:1;font-weight:700}
+.rv-summary-stars{font-size:1.15rem;letter-spacing:.08em;color:#e6a52e;line-height:1}
+.rv-summary-text{display:grid;gap:2px;font-size:.88rem}
+.rv-summary-text strong{font-size:.95rem}
+.rv-summary:focus-visible,.rv-toggle:focus-visible,.rv-page-btn:focus-visible,.rv-state-link:focus-visible{outline:3px solid #0877a8;outline-offset:3px}
+.gh-reviews .rv-summary{background:#ffffff14;border-color:#ffffff40;color:#fff}
+.gh-reviews .rv-summary:hover{background:#ffffff24;border-color:#ffffff80}
+.ip-reviews .rv-summary{background:#fffaf0;border-color:#d1bf8f;color:#061b3a;box-shadow:0 14px 28px -22px #061b3a80}
+.ip-reviews .rv-summary:hover{border-color:#061b3a}
+.ip-reviews .rv-summary-stars{color:#c98a14}
+.gh-reviews .rv-summary:focus-visible{outline-color:#f3ce75}
+
+.rv-note{margin:12px 0 0;max-width:48ch;font-size:.95rem;line-height:1.6}
+.gh-reviews .rv-note{color:#d6e4e8}
+.ip-reviews .rv-note{color:#37505f}
+
+/* ---------- Review card ---------- */
+.rv-card{background:#fffaf0;border:1px solid #d9c79c;border-top:4px solid #e6a52e;padding:24px 24px 22px;color:#1f3446;box-shadow:0 18px 34px -26px #061b3a99;min-width:0}
+.rv-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:12px}
+.rv-name{font-family:'DM Sans',Arial,sans-serif;font-size:1.02rem;font-weight:700;line-height:1.35;margin:0;color:#061b3a;overflow-wrap:anywhere}
+.rv-rating{margin:0;flex:none}
+.rv-stars{font-size:1.05rem;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.rv-star-on{color:#c98a14}
+.rv-star-off{color:#d2c7a8}
+.rv-text{white-space:pre-line;overflow-wrap:anywhere;font-size:.98rem;line-height:1.7;color:#26394b}
+.rv-text.is-clamped{max-height:13.6em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.rv-empty{margin:0;color:#4a5f6e;font-style:italic}
+.rv-toggle{margin-top:12px;padding:6px 0;background:none;border:0;border-bottom:1px solid currentColor;color:#075f86;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.rv-toggle:hover{color:#061b3a}
+
+/* ---------- Home section ---------- */
+.rv-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-bottom:36px}
+.rv-home-head h2{margin:0}
+.rv-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.rv-home-more{margin:34px 0 0;color:#d6e4e8}
+.gh-reviews .rv-home-more .gh-text-link{color:#f3ce75}
+
+/* ---------- Reviews page ---------- */
+.rv-page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-bottom:28px}
+.rv-page-head .ip-section-heading{margin:0}
+.rv-status{margin:0 0 18px;color:#37505f;font-size:.92rem;font-weight:600;min-height:1.4em}
+.rv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;scroll-margin-top:calc(var(--hdr-sticky,0px) + 16px)}
+.rv-list:focus{outline:none}
+.rv-list:focus-visible{outline:3px solid #0877a8;outline-offset:6px}
+.rv-nav{margin-top:38px}
+.rv-pages{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0;padding:0}
+.rv-pages li{margin:0}
+.rv-page-btn{min-width:44px;min-height:44px;padding:8px 14px;border:1px solid #236d72;background:#fff;color:#061b3a;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.rv-page-btn:hover:not(:disabled){background:#061b3a;border-color:#061b3a;color:#fff}
+.rv-page-btn[aria-current="page"]{background:#061b3a;border-color:#061b3a;color:#fff}
+.rv-page-btn:disabled{opacity:.4;cursor:default}
+.rv-gap{display:inline-block;min-width:28px;text-align:center;color:#37505f}
+.rv-pageinfo{display:none;padding:0 8px;font-weight:700;color:#061b3a;font-variant-numeric:tabular-nums}
+
+/* ---------- Loading, empty and error states ---------- */
+.rv-state{grid-column:1/-1;padding:30px 24px;background:#fffaf0;border:1px dashed #b9a56c;color:#26394b;text-align:center}
+.rv-state-msg{margin:0 0 10px;font-weight:600}
+.rv-state-loading .rv-state-msg{margin:0}
+.rv-state-link{color:#075f86;font-weight:700;text-underline-offset:3px}
+
+/* Artwork never sits behind the summary. */
+.page-reviews .ip-reviews{--b-art2:none}
+
+/* ---------- Tiers ---------- */
+@media(max-width:1100px){.rv-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-home-grid .rv-card:nth-child(3){grid-column:1/-1}}
+@media(max-width:800px){.rv-home-grid,.rv-list{grid-template-columns:1fr}.rv-home-grid .rv-card:nth-child(3){grid-column:auto}}
+@media(max-width:600px){
+  .rv-card{padding:20px 18px 18px}
+  .rv-summary{width:100%;justify-content:flex-start;padding:14px 16px}
+  .rv-li-num{display:none}
+  .rv-pageinfo{display:inline}
+  .rv-pages{gap:10px}
+  .rv-li-info{order:0}
+}

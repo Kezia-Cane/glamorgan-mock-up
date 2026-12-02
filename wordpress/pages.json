@@ -1,0 +1,21 @@
+[
+ {"slug":"home","route":"/","id":20182,"title":"GH Redesign Draft — Home"},
+ {"slug":"ac-services","route":"/ac-services/","id":20164,"title":"GH Redesign Draft — Air Conditioning"},
+ {"slug":"heating-services","route":"/heating-services/","id":20189,"title":"GH Redesign Draft — Heating"},
+ {"slug":"indoor-air-quality-services-in-clifton-park","route":"/indoor-air-quality-services-in-clifton-park/","id":20192,"title":"GH Redesign Draft — Indoor Air Quality"},
+ {"slug":"ductless-services","route":"/ductless-services/","id":20195,"title":"GH Redesign Draft — Ductless"},
+ {"slug":"plumbing-services","route":"/plumbing-services/","id":20198,"title":"GH Redesign Draft — Plumbing"},
+ {"slug":"other-hvac-services-in-clifton-park","route":"/other-hvac-services-in-clifton-park/","id":20201,"title":"GH Redesign Draft — Other Services"},
+ {"slug":"hvac-promotions-in-clifton-park","route":"/hvac-promotions-in-clifton-park/","id":20204,"title":"GH Redesign Draft — Promotions"},
+ {"slug":"hvac-blog","route":"/hvac-blog/","id":20207,"title":"GH Redesign Draft — Blog"},
+ {"slug":"reviews","route":"/reviews/","id":20210,"title":"GH Redesign Draft — Reviews"},
+ {"slug":"service-areas","route":"/service-areas/","id":20213,"title":"GH Redesign Draft — Service Areas"},
+ {"slug":"contact-us","route":"/contact-us/","id":20216,"title":"GH Redesign Draft — Contact / Request Service"},
+ {"slug":"about-us","route":"/about-us/","id":20431,"title":"GH Redesign Draft — About Us"},
+ {"slug":"hvac-careers-at-glamorgan","route":"/hvac-careers-at-glamorgan/","id":20432,"title":"GH Redesign Draft — Careers"},
+ {"slug":"hvac-financing-in-clifton-park-ny","route":"/hvac-financing-in-clifton-park-ny/","id":20433,"title":"GH Redesign Draft — Financing"},
+ {"slug":"about-us__privacy-policy","route":"/about-us/privacy-policy/","id":20434,"title":"GH Redesign Draft — Privacy Policy"},
+ {"slug":"about-us__accessibility-statement","route":"/about-us/accessibility-statement/","id":20435,"title":"GH Redesign Draft — Accessibility Statement"},
+ {"slug":"terms-of-service","route":"/terms-of-service/","id":20436,"title":"GH Redesign Draft — Terms of Service"},
+ {"slug":"sitemap","route":"/sitemap/","id":20437,"title":"GH Redesign Draft — Sitemap"}
+]

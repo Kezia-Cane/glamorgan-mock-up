@@ -1,0 +1,175 @@
+/* Company, policy and sitemap pages (company-pages.js).
+   Policy pages read like a document: compact title band, a narrow text column on a paper panel,
+   and an "On this page" list beside it. Artwork stays in the title band and the padding edge, never behind text. */
+.lp-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Title band ---------- */
+.inner-page .lp-hero{--b-base:#f2e6c9;--b-surface:linear-gradient(100deg,#f7eed8f7 0 55%,#efe1c0e6 80%,#e8d8b2d6);--b-photo:var(--img-pattern);--b-photo-pos:right 40%;
+  --b-art:var(--m-star);--b-size:auto 120px;--b-pos:right calc(var(--edge) + 20px) center;
+  padding:clamp(40px,5vw,64px) 0 clamp(36px,4vw,52px);border-bottom:1px solid #d8c597}
+.lp-hero-inner{max-width:1320px}
+.lp-hero h1{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.15;color:#061b3a;max-width:24ch;margin:0;text-wrap:balance}
+.lp-hero .ip-breadcrumb{margin-bottom:18px}
+.lp-updated{margin:16px 0 0;color:#3e5566;font-size:.92rem;font-weight:600}
+
+/* ---------- Document body ---------- */
+.inner-page .lp-doc{--b-base:#eadcb8;--b-surface:radial-gradient(ellipse 48% 38% at 0% 0%,#39aebb30,transparent 72%),radial-gradient(ellipse 46% 42% at 100% 58%,#e6a52e26,transparent 72%),radial-gradient(ellipse 60% 36% at 50% 100%,#39aebb26,transparent 75%),linear-gradient(180deg,#f0e4c6 0%,#e8d9b3 55%,#dde0c0 100%);--b-photo:none;
+  --b-art:var(--m-crest-soft);--b-size:auto 84px;--b-pos:right var(--edge) bottom 14px;
+  padding:clamp(48px,5vw,72px) 0 clamp(88px,8vw,112px)}
+.lp-doc-grid{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,760px);gap:clamp(32px,5vw,72px);align-items:start}
+.lp-article{background:#fffaf0;border:1px solid #d9c79c;box-shadow:0 18px 40px -28px #061b3a59;padding:clamp(28px,4.2vw,60px);color:#1f3446;font-size:1.02rem;line-height:1.75;min-width:0}
+.lp-article>*:first-child{margin-top:0}
+.lp-article p{margin:0 0 1.05em;max-width:68ch}
+.lp-article h2{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.3;color:#061b3a;margin:2.1em 0 .7em;padding-top:.9em;border-top:1px solid #e6d7b3;scroll-margin-top:24px}
+.lp-article h2:first-child{border-top:0;padding-top:0}
+.lp-article h3{font-family:'DM Sans',Arial,sans-serif;font-size:1.04rem;font-weight:700;color:#061b3a;margin:0 0 .4em}
+.lp-article ul{margin:0 0 1.2em;padding-left:1.25em;max-width:68ch}
+.lp-article li{margin:.35em 0;padding-left:.2em}
+.lp-article li::marker{color:#b07d1e}
+.lp-article a{color:#075f86;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.lp-article a:hover{color:#061b3a;text-decoration-thickness:2px}
+.lp-article strong{color:#0b2742}
+.lp-labelled{margin:0 0 1.3em;max-width:68ch;border-left:3px solid #39aebb;padding-left:20px}
+.lp-labelled div{margin:0 0 .85em}
+.lp-labelled dt{font-weight:700;color:#061b3a}
+.lp-labelled dd{margin:2px 0 0}
+.lp-address{font-style:normal;line-height:1.8;padding:18px 22px;background:#f5ecd6;border:1px solid #e1cf9f;max-width:68ch}
+.lp-notice{margin:0 0 1.4em;padding:16px 20px;background:#e8f3f1;border:1px solid #9fcdc8;border-left:4px solid #0877a8;color:#123047;font-size:.95rem;max-width:68ch}
+
+/* On this page */
+.lp-aside{position:sticky;top:calc(var(--hdr-sticky,0px) + 24px)}
+.lp-toc{font-size:.88rem;line-height:1.45}
+.lp-toc-title{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0b5f73;margin:0 0 12px}
+.lp-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid #cdb784}
+.lp-toc li a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:#24405a;text-decoration:none}
+.lp-toc li a:hover,.lp-toc li a:focus-visible{border-left-color:#e6a52e;color:#061b3a;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Company pages ---------- */
+.lp-links{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:12px;margin:1.4em 0 0}
+.lp-links li{margin:0;padding:0}
+.lp-links a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 18px;border:1px solid #9bb4bf;background:#fff;color:#061b3a!important;font-weight:700;font-size:.92rem;text-decoration:none!important}
+.lp-links a:hover{border-color:#061b3a;background:#f4f8f8}
+
+/* ---------- Sitemap ---------- */
+.lp-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;align-items:start}
+.lp-map-group{background:#fffaf0;border:1px solid #d9c79c;padding:24px 26px}
+.lp-map-group h2{font-family:'DM Sans',Arial,sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0b5f73;margin:0 0 12px}
+.lp-map-group ul{list-style:none;margin:0;padding:0}
+.lp-map-group li{border-top:1px solid #eadcb9}
+.lp-map-group li:first-child{border-top:0}
+.lp-map-group a{display:block;padding:10px 0 0;color:#061b3a;font-weight:700;text-decoration:none}
+.lp-map-group a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#e6a52e}
+.lp-map-path{display:block;padding:2px 0 10px;color:#5b6f7c;font-size:.76rem;word-break:break-all}
+
+/* ---------- Tiers ---------- */
+@media(max-width:1024px){
+  .lp-doc-grid{grid-template-columns:1fr}
+  .lp-aside{position:static}
+  .lp-toc{max-width:760px}
+  .lp-toc ol{columns:2;column-gap:28px;border-left:0}
+  .lp-toc li{break-inside:avoid}
+  .lp-toc li a{border-left:2px solid #e0cd9c}
+  .lp-article{max-width:760px}
+}
+@media(max-width:800px){
+  .inner-page .lp-hero{--b-art:none}
+}
+@media(max-width:600px){
+  .lp-hero h1{font-size:clamp(1.75rem,8vw,2.3rem)}
+  .lp-toc ol{columns:1}
+  .lp-article{padding:24px 20px;font-size:1rem;line-height:1.7}
+    .lp-labelled{padding-left:14px}
+  .lp-links{display:grid}
+  .lp-links a{width:100%;justify-content:space-between}
+  .inner-page .lp-doc{--b-size:auto 32px;--b-pos:left var(--edge) bottom 20px}
+}
+
+/* ---------- Request Service form (crm-form.js): the LeadConnector iframe in a branded panel ---------- */
+.crm-form{background:#fff;border-top:6px solid #e6a52e;box-shadow:0 18px 40px #092b4c15;padding:clamp(22px,3vw,36px);min-width:0}
+.crm-form-title{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(1.4rem,2vw,1.8rem);color:#061b3a;margin:0 0 8px}
+.crm-form-intro{color:#3e5566;margin:0 0 18px}
+.crm-form-frame{position:relative;background:#fffdf8;border-radius:3px;overflow:hidden}
+/* form_embed.js briefly positions the iframe absolutely before wrapping it; hold the space until its wrapper exists so the page never collapses or jumps. */
+.crm-form-frame:not(:has(.ep-wrapper)){min-height:var(--crm-h,881px)}
+.crm-form-frame iframe{display:block;width:100%;max-width:100%;min-height:760px}
+.lp-form-band .crm-form{max-width:880px;margin-inline:auto} /* the embed script briefly shrinks the iframe while it loads; this limits the jump */
+.crm-form-legal{margin:16px 0 0;font-size:.84rem;color:#3e5566}
+.crm-form-legal a{color:#075f86;text-underline-offset:3px}
+@media(max-width:600px){.crm-form{padding:20px 0 16px}.crm-form-title,.crm-form-intro,.crm-form-legal{padding-inline:16px}}
+
+/* ---------- Company pages (About, Careers, Financing): sectioned like the service pages ---------- */
+.inner-page.page-company .ip-hero-copy>p:empty{display:none}
+.inner-page.page-financing .ip-hero h1{font-size:clamp(1.9rem,3.1vw,2.9rem)}
+.page-financing .ip-story h2{font-size:clamp(1.55rem,2.3vw,2.2rem);max-width:30ch}
+.inner-page .ip-story .ip-text-link+.lp-links,.inner-page .ip-story .lp-apply+.ip-text-link{margin-top:22px}
+.lp-apply{margin:22px 0 0}
+.lp-apply .ip-button{text-decoration:none}
+.lp-apply+.ip-text-link{margin-top:20px}
+/* Family story: the dark band, two readable serif columns */
+.lp-family .lp-family-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:28px;max-width:1120px}
+.lp-family .lp-family-cols p{font-family:'Libre Baskerville',Georgia,serif;font-size:1.02rem;line-height:1.85;margin:0}
+/* Bands */
+.inner-page .lp-band{padding:clamp(60px,6.5vw,96px) 0;--b-art:none}
+.inner-page .lp-band .ip-section-heading{margin-bottom:34px}
+.inner-page .lp-band h2{max-width:24ch}
+.inner-page .lp-band-sea{--b-base:#c9e0d9;--b-surface:radial-gradient(ellipse 55% 60% at 92% 0%,#ffffff70,transparent 68%),radial-gradient(ellipse 50% 65% at 4% 100%,#4fa9a840,transparent 72%),linear-gradient(180deg,#d6e8df,#c2ded5 60%,#b0d3cb);--b-photo:none}
+.lp-card-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.lp-card{grid-column:span 2;background:#fffaf0;border:1px solid #d6c797;border-top:4px solid #39aebb;padding:26px 26px 22px;box-shadow:0 16px 32px -24px #061b3a73}
+.lp-card:nth-child(n+4){grid-column:span 3}
+.lp-card h3{font-family:'Libre Baskerville',Georgia,serif;font-size:1.12rem;line-height:1.35;color:#061b3a;margin:0 0 10px}
+.lp-card p{font-size:.95rem;line-height:1.7;color:#2c4558;margin:0}
+.inner-page .lp-band-navy{--b-base:#0a4059;--b-surface:var(--veil-deep);--b-photo:var(--img-chart);--b-photo-pos:center 40%;color:#eef3f5}
+.lp-band-navy h2{color:#fff}
+.lp-band-navy .ip-eyebrow{color:#e6b85c}
+.lp-band-navy p{color:#dbe6ea;margin:0 0 1em;max-width:52ch;font-size:1.04rem;line-height:1.75}
+.lp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.lp-checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lp-checks li{position:relative;padding:18px 20px 18px 54px;background:#ffffff12;border:1px solid #ffffff2e;border-left:3px solid #e6a52e;color:#f2f6f7;font-weight:600;line-height:1.5}
+.lp-checks li::before{content:"";position:absolute;left:20px;top:21px;width:14px;height:8px;border-left:2px solid #e6b85c;border-bottom:2px solid #e6b85c;transform:rotate(-45deg)}
+.inner-page .lp-band-cream{--b-base:#efe2c3;--b-surface:radial-gradient(ellipse 46% 60% at 100% 0%,#e6a52e26,transparent 70%),linear-gradient(180deg,#f2e6c9,#e9dab4);--b-photo:none}
+.lp-benefit-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.lp-benefit-grid li{position:relative;padding:18px 20px 18px 54px;background:#fffaf0;border:1px solid #d9c79c;color:#1f3446;font-weight:600;line-height:1.5}
+.lp-benefit-grid li::before{content:"";position:absolute;left:21px;top:22px;width:14px;height:8px;border-left:2px solid #0b7a8a;border-bottom:2px solid #0b7a8a;transform:rotate(-45deg)}
+.lp-benefit-grid li:last-child:nth-child(odd){grid-column:1/-1}
+.lp-after{margin:26px 0 0;max-width:62ch;color:#2c4558;font-size:1.02rem;line-height:1.75}
+/* Call-to-action band (FAQ-style background) */
+.lp-cta-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.lp-cta p{max-width:64ch;color:#2c4558;line-height:1.75;margin:0}
+.lp-cta .lp-links{flex-direction:column;align-items:stretch;margin:6px 0 0}
+.lp-cta .lp-links li{width:100%}
+.lp-cta .lp-links a{width:100%;justify-content:space-between}
+.lp-cta .lp-notice{margin-bottom:20px}
+.lp-cta a{color:#075f86}
+.lp-cta .lp-links a{color:#061b3a}
+@media(max-width:1024px){
+  .lp-split,.lp-cta-grid{grid-template-columns:1fr}
+  .lp-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-card,.lp-card:nth-child(n+4){grid-column:auto}
+  .lp-card:last-child:nth-child(odd){grid-column:1/-1}
+  .lp-family .lp-family-cols{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .lp-card-grid,.lp-benefit-grid{grid-template-columns:1fr}
+  .lp-card,.lp-card:last-child:nth-child(odd){grid-column:auto}
+  .lp-benefit-grid li:last-child:nth-child(odd){grid-column:auto}
+  .lp-checks li,.lp-benefit-grid li{padding:16px 16px 16px 48px}
+  .lp-checks li::before{left:16px}
+  .lp-benefit-grid li::before{left:17px}
+}
+/* page art: illustrated motifs only, one per section, in clear padding */
+.page-about-us .ip-story:nth-of-type(3){--b-art:var(--m-crest)}
+.page-about-us .ip-story-tint{--b-art:var(--m-contour)}
+.page-careers .ip-story:nth-of-type(3){--b-art:var(--m-crest)}
+.page-careers .ip-story-tint{--b-art:var(--m-contour)}
+.page-financing .ip-story{--b-art:var(--m-contour)}
+
+/* Open positions: a single job card linking to the jobs site */
+.lp-job-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.lp-job{display:flex;align-items:center;justify-content:space-between;gap:24px 36px;background:#fffaf0;border:1px solid #d6c797;border-left:5px solid #e6a52e;padding:clamp(22px,3vw,34px);box-shadow:0 18px 36px -26px #061b3a80}
+.lp-job-main{min-width:0}
+.lp-job-tag{display:inline-block;padding:4px 10px;background:#e8f3f1;border:1px solid #9fcdc8;color:#0b5560;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.lp-job h3{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:#061b3a;margin:14px 0 6px}
+.lp-job-company{margin:0;color:#2c4558;font-weight:600}
+.lp-job-note{margin:8px 0 0;color:#3e5566;font-size:.95rem}
+.lp-job-apply{flex:none;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){.lp-job{flex-direction:column;align-items:stretch}.lp-job-apply{width:100%}}

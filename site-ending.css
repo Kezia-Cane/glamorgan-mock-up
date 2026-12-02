@@ -1,0 +1,114 @@
+/* Site ending: the closing call to action and the shared footer.
+   This file is the single source for .gh-final (home), .ip-closing (inner pages), .gh-footer and its parts.
+   Both sit on one continuous navy field: the call to action carries a faint chart on its right,
+   which fades out before the footer, so the two read as one field with no divider between them.
+   Gold is reserved for the primary button and the footer column labels. */
+.gh-page{
+  --end-navy:#071d38;
+  --end-deep:#05152b;
+  --end-text:#d3dee4;
+  --end-muted:#9fb3bf;
+  --end-link:#eef3f5;
+  --end-gold:#e6b85c;
+  --end-line:#ffffff1f;
+}
+
+/* ---------- Closing call to action ---------- */
+.gh-page .gh-final,.gh-page .ip-closing{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(64px,7vw,96px) 0 clamp(56px,6vw,80px);
+  color:#fff;border:0;
+  background-color:var(--end-navy);
+  background-image:
+    var(--grain),
+    linear-gradient(180deg,#071d3800 55%,var(--end-navy) 100%),
+    linear-gradient(90deg,var(--end-navy) 0 42%,#071d38e6 66%,#071d38c2),
+    radial-gradient(ellipse 55% 90% at 92% 10%,#0d56624d,transparent 70%),
+    url('/assets/images/glamorgan-nautical-chart.webp');
+  background-size:auto,cover,cover,cover,cover;
+  background-position:center,center,center,center,right 40%;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+}
+.gh-final-layout,.ip-closing-grid{display:flex;align-items:center;justify-content:space-between;gap:32px 48px}
+.gh-final h2,.ip-closing h2{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(2rem,3.2vw,3.2rem);line-height:1.12;color:#fff;max-width:620px;margin:0}
+.gh-final p,.ip-closing p{color:var(--end-text);margin:14px 0 0;max-width:560px}
+.ip-closing .ip-eyebrow{color:var(--end-gold);margin-bottom:14px}
+.gh-final-actions,.ip-closing .ip-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:0;flex-shrink:0}
+/* The phone number reads as a secondary button beside the gold one. */
+.gh-final-actions>a:last-child,.ip-closing .ip-call{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border:1px solid #ffffff59;border-radius:2px;color:#fff;font-size:.91rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.gh-final-actions>a:last-child:hover,.ip-closing .ip-call:hover{background:#ffffff14;border-color:#fff;color:#fff}
+.gh-final-actions svg{width:18px;height:18px}
+
+/* ---------- Footer ---------- */
+.gh-page .gh-footer{
+  position:relative;isolation:isolate;
+  padding:0 0 28px;border:0;color:var(--end-link);
+  background-color:var(--end-navy);
+  background-image:var(--grain),linear-gradient(180deg,var(--end-navy),var(--end-deep));
+  background-size:auto,cover;background-repeat:repeat,no-repeat;
+}
+.gh-footer-grid{
+  display:grid;
+  grid-template-columns:minmax(220px,1.3fr) minmax(150px,.85fr) minmax(130px,.75fr) minmax(220px,1.1fr);
+  gap:40px clamp(28px,4vw,64px);
+  padding-top:68px;align-items:start;
+}
+.gh-footer-company{display:grid;gap:18px;align-content:start}
+.gh-footer-logo{display:block;width:176px;height:176px;background:none}
+.gh-footer-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px #0006)}
+.gh-footer p{color:var(--end-text);font-size:.9rem;line-height:1.6;margin:0}
+.gh-footer-company p{max-width:30ch}
+.gh-footer h2{font-family:'DM Sans',Arial,sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--end-gold);margin:0 0 14px}
+.gh-footer-grid>div>a:not(.gh-footer-logo){display:block;width:fit-content;color:var(--end-link);text-decoration:none;font-size:.92rem;line-height:1.35;padding:5px 0}
+.gh-footer-grid a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--end-gold)}
+/* Contact: phone first and largest, then address with its map link, hours and social. */
+.gh-footer-grid>.gh-footer-contact>a[href^="tel:"]{font-size:1.2rem;font-weight:700;letter-spacing:.01em;padding:0 0 10px}
+.gh-footer-contact .gh-address{display:block;width:fit-content;color:var(--end-text);text-decoration:none;font-size:.92rem;line-height:1.55;padding:2px 0}
+.gh-footer-contact .gh-address span{display:block;width:fit-content;margin-top:6px;color:var(--end-gold);font-size:.8rem;font-weight:700}
+.gh-footer-contact .gh-address:hover span{text-decoration:underline;text-underline-offset:3px}
+.gh-footer-contact p{margin:12px 0 0;color:var(--end-muted);font-size:.86rem}
+.gh-social{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px}
+.gh-social a{display:inline-flex;align-items:center;gap:8px;min-height:36px;color:var(--end-link);text-decoration:none;font-size:.88rem;white-space:nowrap}
+.gh-social svg{width:17px;height:17px;color:var(--end-gold)}
+.gh-footer-base{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-top:1px solid var(--end-line);margin-top:48px;padding-top:20px;color:var(--end-muted);font-size:.78rem}
+.gh-footer-base a{color:var(--end-link);text-decoration:none}
+.gh-footer-base a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--end-gold)}
+/* Utility row: policies and site information, between the copyright and the request link. */
+.gh-footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin-right:auto;margin-left:28px}
+.gh-footer-legal a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;color:var(--end-text);font-size:.78rem;border-left:1px solid var(--end-line)}
+.gh-footer-legal a:first-child{border-left:0;padding-left:0}
+.gh-footer-request{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-weight:700}
+.gh-footer-request::after{content:"\2192";color:var(--end-gold)}
+
+/* ---------- Tablet: brand row on top, three link columns beneath ---------- */
+@media(max-width:1024px){
+  .gh-footer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;padding-top:56px}
+  .gh-footer-company{grid-column:1/-1;grid-template-columns:136px minmax(0,46ch);align-items:center;gap:28px}
+  .gh-footer-logo{width:136px;height:136px}
+}
+@media(max-width:800px){
+  .gh-final-layout,.ip-closing-grid{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- Mobile: one deliberate stack ---------- */
+@media(max-width:600px){
+  .gh-page .gh-final,.gh-page .ip-closing{padding:60px 0 48px;background-position:center,center,center,center,70% 40%}
+  .gh-final-actions,.ip-closing .ip-actions{display:grid;grid-template-columns:1fr;width:100%;gap:12px;margin-top:6px}
+  .gh-final-actions .gh-button,.ip-closing .ip-button,.gh-final-actions>a:last-child,.ip-closing .ip-call{width:100%}
+  /* Clear the fixed action bar (57px) plus breathing room and the device safe area. */
+  .gh-page .gh-footer{padding-bottom:calc(57px + 24px + env(safe-area-inset-bottom,0px))}
+  .gh-footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px;padding-top:44px}
+  .gh-footer-company{grid-template-columns:104px 1fr;gap:18px}
+  .gh-footer-logo{width:104px;height:104px}
+  .gh-footer-company p{font-size:.86rem}
+  .gh-footer-contact{grid-column:1/-1;padding-top:24px;border-top:1px solid var(--end-line)}
+  .gh-footer-grid>div>a:not(.gh-footer-logo){padding:8px 0;font-size:.95rem}
+  .gh-footer-base{flex-direction:column;align-items:flex-start;margin-top:32px;gap:4px}
+  .gh-footer-legal{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:6px 0 4px;column-gap:16px}
+  .gh-footer-legal a,.gh-footer-legal a:first-child{border:0;padding:0;min-height:40px;font-size:.86rem}
+}
+@media(min-width:601px) and (max-width:1024px){
+  /* The utility row takes its own line so the copyright and request link stay at the edges. */
+  .gh-footer-legal{order:3;width:100%;margin:4px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.gh-final-actions>a:last-child,.ip-closing .ip-call{transition:none}}

@@ -11,18 +11,38 @@
   <meta property="og:site_name" content="Glamorgan Heating & Cooling">
   <meta property="og:title" content="Glamorgan Heating & Cooling | HVAC, Plumbing & 24/7 Service">
   <meta property="og:description" content="Local heating, cooling, plumbing, ductless, and indoor air quality service for homes across New York's Capital Region.">
-  <meta property="og:image" content="https://glamorgan-mock-up.vercel.app/assets/images/homepage-crew-mike-nick-tylor-christian.jpg">
+  <meta property="og:image" content="https://glamorgan-mock-up.vercel.app/assets/images/homepage-crew-mike-nick-tylor-christian.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Glamorgan Heating & Cooling | HVAC, Plumbing & 24/7 Service">
   <meta name="twitter:description" content="Local heating, cooling, plumbing, ductless, and indoor air quality service for homes across New York's Capital Region.">
-  <meta name="twitter:image" content="https://glamorgan-mock-up.vercel.app/assets/images/homepage-crew-mike-nick-tylor-christian.jpg">
+  <meta name="twitter:image" content="https://glamorgan-mock-up.vercel.app/assets/images/homepage-crew-mike-nick-tylor-christian.webp">
   <link rel="canonical" href="https://glamorgan-mock-up.vercel.app/">
-  <link rel="icon" href="/assets/images/glamorgan-official-favicon.png" type="image/png">
+  <link rel="icon" href="/assets/images/glamorgan-official-favicon.webp" type="image/webp">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/directions.css">
   <link rel="stylesheet" href="/inner-pages.css">
   <link rel="stylesheet" href="/brand-surfaces.css">
+  <link rel="stylesheet" href="/brand-artwork.css">
+  <link rel="stylesheet" href="/sticky-header.css">
+  <link rel="stylesheet" href="/site-pages.css">
+  <link rel="stylesheet" href="/reviews.css">
+  <link rel="stylesheet" href="/site-ending.css">
+  <link rel="stylesheet" href="/page-transition.css">
+  <script>
+    /* Cover the page before first paint when arriving through an internal link or Back/Forward. */
+    (function(){try{
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('gh-page-transition');return}
+      var here=location.pathname.replace(/\/?$/,'/'),raw=sessionStorage.getItem('gh-page-transition'),arriving=false;
+      sessionStorage.removeItem('gh-page-transition');
+      if(raw){var t=JSON.parse(raw);arriving=t.to===here&&Date.now()-t.t<10000}
+      var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+      if(nav&&nav.type==='back_forward')arriving=true;
+      var home=here==='/'||here==='/direction-a/';
+      if(arriving||home)document.documentElement.classList.add('pt-arriving');
+      if(home&&!arriving)document.documentElement.classList.add('pt-home-intro');
+    }catch(e){}})();
+  </script>
   <script type="module" src="/app.js"></script>
   <title>Glamorgan Heating &amp; Cooling | HVAC, Plumbing &amp; 24/7 Service</title>
 </head>

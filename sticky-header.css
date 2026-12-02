@@ -1,0 +1,30 @@
+/* Sticky header: the information banner (.gh-utility) and main navigation (.gh-header-main) live in one
+   <header>, so they stick together with no gap. This file is the single source for header sizing.
+   - At the top of the page the header is full size. After scrolling (sticky-header.js) it turns compact;
+     its margin-bottom grows by exactly the height it loses, so page content never jumps.
+   - Phones (<=600px): the banner scrolls away (negative sticky top) and only the navigation stays.
+   --hdr-sticky is the visible height of the compact header; anchors, focus and other sticky
+   elements are offset by it. */
+:root{
+  --hdr-util:39px;--hdr-main:148px;--hdr-main-c:88px;--hdr-border:2px;--hdr-top:0px;
+  --logo-w:174px;--logo-h:138px;--logo-wc:104px;--logo-hc:80px;
+  --hdr-sticky:calc(var(--hdr-util) + var(--hdr-main-c) + var(--hdr-border) + var(--hdr-top));
+}
+@media(max-width:1280px){:root{--hdr-main:136px;--logo-w:152px;--logo-h:126px}}
+@media(max-width:1050px){:root{--hdr-main:124px;--hdr-main-c:80px;--logo-w:148px;--logo-h:116px;--logo-wc:96px;--logo-hc:72px}}
+@media(max-width:600px){:root{--hdr-util:37px;--hdr-main:108px;--hdr-main-c:72px;--logo-w:132px;--logo-h:102px;--logo-wc:84px;--logo-hc:64px;--hdr-top:calc(-1 * var(--hdr-util))}}
+
+/* Anchor targets, keyboard focus and "scroll into view" land below the header. */
+html{scroll-padding-top:calc(var(--hdr-sticky) + 16px)}
+
+.gh-page .gh-header{position:sticky;top:var(--hdr-top);z-index:12;margin-bottom:0;transition:margin-bottom .3s ease,box-shadow .3s ease}
+.gh-page .gh-header-main{min-height:var(--hdr-main);transition:min-height .3s ease}
+.gh-page .gh-logo{width:var(--logo-w);height:var(--logo-h);transition:width .3s ease,height .3s ease}
+.gh-page .gh-header.is-compact{margin-bottom:calc(var(--hdr-main) - var(--hdr-main-c));box-shadow:0 12px 26px -14px #000c}
+.gh-page .gh-header.is-compact .gh-header-main{min-height:var(--hdr-main-c)}
+.gh-page .gh-header.is-compact .gh-logo{width:var(--logo-wc);height:var(--logo-hc)}
+
+.gh-page .gh-header.hdr-instant,.gh-page .gh-header.hdr-instant .gh-header-main,.gh-page .gh-header.hdr-instant .gh-logo{transition:none}
+@media(prefers-reduced-motion:reduce){
+  .gh-page .gh-header,.gh-page .gh-header-main,.gh-page .gh-logo{transition:none}
+}

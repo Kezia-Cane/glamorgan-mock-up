@@ -1,16 +1,62 @@
-/* Shared nautical surfaces: canvas, compass, ocean and brass. */
-.gh-page{--brand-grain:url('/assets/graphics/canvas-grain.svg');--brand-compass:url('/assets/graphics/compass-rose.svg');background:#f5e8c9}
-.gh-page .gh-hero,.gh-page .ip-hero{background-image:var(--brand-grain),linear-gradient(112deg,#f5e8c9 0 65%,#bcdedb 65%)}
-.gh-page .gh-services,.gh-page .ip-story,.gh-page .ip-editorial,.gh-page .ip-more-section{background-image:var(--brand-grain),linear-gradient(125deg,#f5e8c9,#e9d8b4);background-color:#f5e8c9}
-.gh-page .gh-work,.gh-page .ip-story-tint,.gh-page .ip-related{background-image:var(--brand-grain),linear-gradient(120deg,#c9e0d9,#aad1ce);background-color:#c9e0d9}
-.gh-page .gh-process,.gh-page .gh-areas{background-image:var(--brand-grain),linear-gradient(110deg,#e7d8b6,#f5e8c9);background-color:#f5e8c9}
-.gh-page .gh-about,.gh-page .concept-consult,.gh-page .ip-features{background-image:var(--brand-grain),linear-gradient(120deg,#104558,#1e717b);background-color:#104558;color:#fff}
+/* Glamorgan's background system: color and texture carry most sections; artwork is selective. */
+.gh-page{
+  --grain:url('/assets/graphics/canvas-grain.svg');
+  --compass:url('/assets/images/glamorgan-ornate-compass-800.webp');
+  --chart:url('/assets/images/glamorgan-nautical-chart.webp');
+  --ocean:url('/assets/images/glamorgan-ocean-wave-gradient.webp');
+  --wave:url('/assets/images/glamorgan-gold-wave-flourish.webp');
+  --pattern:url('/assets/images/glamorgan-illustrated-wave-pattern.webp');
+  background:#f5e8c9;
+}
+
+/* Shared chrome stays calm so the page artwork has room to breathe. */
+.gh-page .gh-header{background:#061b3a;background-image:linear-gradient(110deg,#061b3a,#0a3653);border-bottom:2px solid #e6a52e}
+.gh-page .gh-utility{background:#061b3a;border-bottom:1px solid #ffffff24}
+.gh-page .gh-header-main::before{display:none}
+.gh-page .gh-logo{background:transparent}
+.gh-page .gh-trust,.gh-page .ip-features{background:#0b3751;background-image:linear-gradient(105deg,#092b4c,#0d5662);border-top:2px solid #e6a52e}
 .gh-page .ip-features h2,.gh-page .ip-features p{color:#fff}
-.gh-page .gh-reviews,.gh-page .gh-final,.gh-page .ip-closing{background:linear-gradient(90deg,#061b3aeb,#061b3ab8),url('/assets/images/glamorgan-ocean-brand-background.jpg') center 75%/cover;color:#fff;border-top:3px solid #e6a52e}
-.gh-page .gh-footer{background-image:var(--brand-grain),linear-gradient(120deg,#061b3a,#104558);background-color:#061b3a}
-.gh-page .ip-hero::before,.gh-page .gh-hero::before,.gh-page .gh-services::before{background:var(--brand-compass) center/contain no-repeat;opacity:.18}
-.gh-page .ip-story::after{content:"";position:absolute;right:-65px;bottom:-80px;width:260px;height:260px;background:var(--brand-compass) center/contain no-repeat;opacity:.12;pointer-events:none}
-.gh-page .ip-story{position:relative;isolation:isolate;overflow:hidden}.gh-page .ip-story>.gh-container{position:relative;z-index:1}
-.gh-page .ip-editorial .ip-article-grid article,.gh-page .ip-detail-grid details{background:#fff5db;border-color:#bca56c}
-.gh-page .gh-team-feature-copy{position:relative;inset:auto;transform:none;width:100%;max-width:none;padding:32px max(24px,calc((100vw - 1320px)/2));background:linear-gradient(110deg,#061b3a,#104558)}
-@media(max-width:600px){.gh-page .ip-hero::before,.gh-page .gh-hero::before{opacity:.12}.gh-page .ip-story::after{width:180px;height:180px;right:-80px}}
+
+/* Home: photography, maps, and a single chart surface provide the nautical character. */
+.direction-a .gh-hero{background:#f5e8c9;background-image:var(--grain),linear-gradient(112deg,#f5e8c9 0 65%,#c4dfd8 65%)}
+.direction-a .gh-services,.direction-a .gh-process{background-color:#e9dbb7;background-image:var(--grain),linear-gradient(120deg,#e8d9b6,#f3e8cb 60%,#dce9dc)}
+.direction-a .gh-work{background-color:#c4dcd5;background-image:var(--grain),linear-gradient(115deg,#dbe9dd,#b4d7d1)}
+.direction-a .gh-about{background:#104558;background-image:linear-gradient(110deg,#092b4cf2,#176774da),var(--pattern);background-position:center,center 48%;background-size:cover,cover;color:#fff}
+.direction-a .gh-team-feature{background:#0b3751}
+.direction-a .gh-team-feature-copy{position:relative;inset:auto;transform:none;width:100%;max-width:none;padding:32px max(24px,calc((100vw - 1320px)/2));background:linear-gradient(110deg,#061b3a,#104558)}
+.direction-a .gh-reviews{background:#061b3a;background-image:linear-gradient(90deg,#061b3af0,#061b3ac8),var(--chart);background-position:center,center 70%;background-size:cover,cover;color:#fff}
+.direction-a .gh-areas{background-color:#e5eee8;background-image:var(--grain),linear-gradient(90deg,#deece8 0 46%,#f3e5c8 46%)}
+.direction-a .concept-consult{background:#0d5662;background-image:linear-gradient(115deg,#0b4657ed,#176774dc),var(--ocean);background-position:center,center bottom;background-size:cover,cover;color:#fff}
+.direction-a .concept-consult h2{color:#fff}
+.direction-a .concept-consult p{color:#e5f1ef}
+.direction-a .concept-consult .gh-text-link{color:#f3ce75}
+.direction-a .gh-hero::before,.direction-a .gh-hero::after,.direction-a .gh-services::before,.direction-a .gh-services::after,.direction-a .gh-about::before,.direction-a .gh-about::after,.direction-a .gh-work::before,.direction-a .gh-process::before,.direction-a .gh-process::after,.direction-a .gh-reviews::before,.direction-a .gh-areas::before,.direction-a .gh-areas::after,.direction-a .concept-consult::before,.direction-a .concept-consult::after{display:none}
+
+/* Inner pages: tonal progression, with a dark third story as a visual pause. */
+.inner-page .ip-hero{background-color:#e1d2aa;background-image:var(--grain),linear-gradient(112deg,#e6d5ab 0 64%,#9cc9c8 64%)}
+.inner-page.page-ac .ip-hero,.inner-page.page-air .ip-hero,.inner-page.page-ductless .ip-hero{background-image:var(--grain),linear-gradient(112deg,#dbe8df 0 64%,#9ecbc9 64%)}
+.inner-page .ip-story:not(.ip-story-tint){background-color:#e4d2a8;background-image:var(--grain),linear-gradient(120deg,#e6d3aa,#eee0b9 54%,#cbdacc)}
+.inner-page .ip-story-tint{background-color:#a8d1ca;background-image:var(--grain),linear-gradient(120deg,#c1dcd1,#89c1c2 76%,#abd4c9)}
+.inner-page .ip-story:not(.ip-story-tint):nth-of-type(5){background-color:#0a4059;background-image:var(--grain),linear-gradient(112deg,#082f4c,#0e5365 72%,#126b76)}
+.inner-page .ip-story:not(.ip-story-tint):nth-of-type(5) h2,.inner-page .ip-story:not(.ip-story-tint):nth-of-type(5) p{color:#f5f3e9}
+.inner-page .ip-story:not(.ip-story-tint):nth-of-type(5) .ip-eyebrow,.inner-page .ip-story:not(.ip-story-tint):nth-of-type(5) .ip-text-link,.inner-page .ip-story:not(.ip-story-tint):nth-of-type(5) .ip-more summary{color:#f2c86c}
+.inner-page .ip-story:not(.ip-story-tint):nth-of-type(5) .ip-more{border-color:#ffffff55}
+.inner-page .ip-more-section{background-color:#dfceaa;background-image:var(--grain),linear-gradient(120deg,#dfcba2,#eadab5 56%,#bad6ce)}
+.inner-page .ip-related,.inner-page .ip-editorial:not(.ip-contact){background-color:#c9e0d9;background-image:var(--grain),linear-gradient(120deg,#d9e9de,#b4d9d2 75%,#d5e5db)}
+.inner-page .ip-reviews{background-color:#e6d8b8;background-image:var(--grain),linear-gradient(120deg,#e8d6b1,#dce5d8)}
+.inner-page .ip-areas{background-color:#e5eee8;background-image:var(--grain),linear-gradient(90deg,#deece8 0 49%,#f3e6c9 49%)}
+.inner-page .ip-contact{background-color:#e7d9b8;background-image:var(--grain),linear-gradient(120deg,#e6d4ae,#e6eadb)}
+.inner-page .ip-editorial .ip-article-grid article,.inner-page .ip-detail-grid details{background:#fff5db;border-color:#bca56c}
+
+/* Remove inherited all-section ornamentation before assigning a few page-specific accents. */
+.inner-page .ip-hero::before,.inner-page .ip-hero::after,.inner-page .ip-story::before,.inner-page .ip-story::after,.inner-page .ip-more-section::before,.inner-page .ip-more-section::after,.inner-page .ip-related::before,.inner-page .ip-related::after,.inner-page .ip-editorial::before,.inner-page .ip-editorial::after,.inner-page .ip-contact::before,.inner-page .ip-contact::after,.inner-page .ip-features::before,.inner-page .ip-features::after{display:none}
+.inner-page .ip-story,.inner-page .ip-more-section,.inner-page .ip-related,.inner-page .ip-editorial,.inner-page .ip-contact{position:relative;isolation:isolate;overflow:hidden}
+.inner-page .ip-story>.gh-container,.inner-page .ip-more-section>.gh-container,.inner-page .ip-related>.gh-container,.inner-page .ip-editorial>.gh-container,.inner-page .ip-contact>.gh-container{position:relative;z-index:1}
+
+@media(max-width:600px){
+  .direction-a .gh-hero{background-image:var(--grain),linear-gradient(155deg,#f5e8c9,#dbeae4)}
+  .direction-a .gh-team-feature-copy{padding:28px 20px 36px}
+  .inner-page .ip-hero{background-image:var(--grain),linear-gradient(155deg,#ead9b3,#b5d8cf)}
+  .inner-page.page-ac .ip-hero,.inner-page.page-air .ip-hero,.inner-page.page-ductless .ip-hero{background-image:var(--grain),linear-gradient(155deg,#dce9df,#a7d0ce)}
+  .inner-page .ip-areas{background-image:var(--grain),linear-gradient(155deg,#deece8,#f3e6c9)}
+}

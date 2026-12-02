@@ -1,0 +1,15 @@
+# dependencies and local tooling
+node_modules/
+.env
+.env.*
+
+# WordPress pipeline output: captures, deploy payloads, browser profiles, screenshots, zips
+wordpress/dist/
+
+# temporary review screenshots (the review notes themselves are kept)
+review/*/
+review/**/*.jpg
+review/**/*.png
+
+# logs
+*.log

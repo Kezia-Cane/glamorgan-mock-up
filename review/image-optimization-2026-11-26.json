@@ -1,0 +1,508 @@
+{
+  "count": 49,
+  "originalBytes": 61885728,
+  "webpBytes": 13294912,
+  "larger": [],
+  "results": [
+    {
+      "source": "christian-boiler-inspection.jpg",
+      "webp": "christian-boiler-inspection.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 288231,
+      "webpBytes": 145280,
+      "changePct": -49.6
+    },
+    {
+      "source": "christian-ductless-outdoor.jpg",
+      "webp": "christian-ductless-outdoor.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 416680,
+      "webpBytes": 269294,
+      "changePct": -35.4
+    },
+    {
+      "source": "christian-ductless-service.jpg",
+      "webp": "christian-ductless-service.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 277216,
+      "webpBytes": 145966,
+      "changePct": -47.3
+    },
+    {
+      "source": "christian-mini-split-installation.jpg",
+      "webp": "christian-mini-split-installation.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 251798,
+      "webpBytes": 118544,
+      "changePct": -52.9
+    },
+    {
+      "source": "glamorgan-brand-kit.png",
+      "webp": "glamorgan-brand-kit.webp",
+      "width": 1024,
+      "height": 1536,
+      "alpha": false,
+      "originalBytes": 1616263,
+      "webpBytes": 1119498,
+      "changePct": -30.7
+    },
+    {
+      "source": "glamorgan-ductless-indoor-reference.png",
+      "webp": "glamorgan-ductless-indoor-reference.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2167442,
+      "webpBytes": 110436,
+      "changePct": -94.9
+    },
+    {
+      "source": "glamorgan-ductless-outdoor-reference.png",
+      "webp": "glamorgan-ductless-outdoor-reference.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2865042,
+      "webpBytes": 256376,
+      "changePct": -91.1
+    },
+    {
+      "source": "glamorgan-gold-wave-flourish.png",
+      "webp": "glamorgan-gold-wave-flourish.webp",
+      "width": 2172,
+      "height": 724,
+      "alpha": true,
+      "originalBytes": 249553,
+      "webpBytes": 101446,
+      "changePct": -59.3
+    },
+    {
+      "source": "glamorgan-hero-crew-home.png",
+      "webp": "glamorgan-hero-crew-home.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2503192,
+      "webpBytes": 190056,
+      "changePct": -92.4
+    },
+    {
+      "source": "glamorgan-home-consultation-v2.png",
+      "webp": "glamorgan-home-consultation-v2.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2243259,
+      "webpBytes": 150670,
+      "changePct": -93.3
+    },
+    {
+      "source": "glamorgan-home-consultation.png",
+      "webp": "glamorgan-home-consultation.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2360489,
+      "webpBytes": 150728,
+      "changePct": -93.6
+    },
+    {
+      "source": "glamorgan-iaq-filter-install-reference.png",
+      "webp": "glamorgan-iaq-filter-install-reference.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2337494,
+      "webpBytes": 147450,
+      "changePct": -93.7
+    },
+    {
+      "source": "glamorgan-iaq-filter-reference.png",
+      "webp": "glamorgan-iaq-filter-reference.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2664594,
+      "webpBytes": 206008,
+      "changePct": -92.3
+    },
+    {
+      "source": "glamorgan-iaq-purifier-reference.png",
+      "webp": "glamorgan-iaq-purifier-reference.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2486280,
+      "webpBytes": 166964,
+      "changePct": -93.3
+    },
+    {
+      "source": "glamorgan-iaq-uv-reference.png",
+      "webp": "glamorgan-iaq-uv-reference.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2557962,
+      "webpBytes": 177492,
+      "changePct": -93.1
+    },
+    {
+      "source": "glamorgan-illustrated-wave-pattern.png",
+      "webp": "glamorgan-illustrated-wave-pattern.webp",
+      "width": 2172,
+      "height": 724,
+      "alpha": false,
+      "originalBytes": 1596798,
+      "webpBytes": 92438,
+      "changePct": -94.2
+    },
+    {
+      "source": "glamorgan-nautical-chart.png",
+      "webp": "glamorgan-nautical-chart.webp",
+      "width": 2172,
+      "height": 724,
+      "alpha": false,
+      "originalBytes": 1868380,
+      "webpBytes": 83962,
+      "changePct": -95.5
+    },
+    {
+      "source": "glamorgan-ocean-brand-background.jpg",
+      "webp": "glamorgan-ocean-brand-background.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 169449,
+      "webpBytes": 50290,
+      "changePct": -70.3
+    },
+    {
+      "source": "glamorgan-ocean-wave-gradient.png",
+      "webp": "glamorgan-ocean-wave-gradient.webp",
+      "width": 2172,
+      "height": 724,
+      "alpha": false,
+      "originalBytes": 1358602,
+      "webpBytes": 21688,
+      "changePct": -98.4
+    },
+    {
+      "source": "glamorgan-official-favicon.png",
+      "webp": "glamorgan-official-favicon.webp",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "originalBytes": 1630515,
+      "webpBytes": 1150102,
+      "changePct": -29.5
+    },
+    {
+      "source": "glamorgan-ornate-compass.png",
+      "webp": "glamorgan-ornate-compass.webp",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "originalBytes": 1247244,
+      "webpBytes": 846514,
+      "changePct": -32.1
+    },
+    {
+      "source": "glamorgan-sailboat-logo-transparent.png",
+      "webp": "glamorgan-sailboat-logo-transparent.webp",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "originalBytes": 1333427,
+      "webpBytes": 966376,
+      "changePct": -27.5
+    },
+    {
+      "source": "glamorgan-sailboat-logo.jpeg",
+      "webp": "glamorgan-sailboat-logo.webp",
+      "width": 1500,
+      "height": 1500,
+      "alpha": false,
+      "originalBytes": 361242,
+      "webpBytes": 189512,
+      "changePct": -47.5
+    },
+    {
+      "source": "glamorgan-team-studio.png",
+      "webp": "glamorgan-team-studio.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 1999107,
+      "webpBytes": 93002,
+      "changePct": -95.3
+    },
+    {
+      "source": "glamorgan-tech-ac-v2.png",
+      "webp": "glamorgan-tech-ac-v2.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 2677403,
+      "webpBytes": 221720,
+      "changePct": -91.7
+    },
+    {
+      "source": "glamorgan-tech-ac.png",
+      "webp": "glamorgan-tech-ac.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 2782935,
+      "webpBytes": 233784,
+      "changePct": -91.6
+    },
+    {
+      "source": "glamorgan-tech-heating-v2.png",
+      "webp": "glamorgan-tech-heating-v2.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 2092940,
+      "webpBytes": 107794,
+      "changePct": -94.8
+    },
+    {
+      "source": "glamorgan-tech-heating.png",
+      "webp": "glamorgan-tech-heating.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 2140211,
+      "webpBytes": 109014,
+      "changePct": -94.9
+    },
+    {
+      "source": "glamorgan-tech-plumbing-v2.png",
+      "webp": "glamorgan-tech-plumbing-v2.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 1990147,
+      "webpBytes": 98688,
+      "changePct": -95
+    },
+    {
+      "source": "glamorgan-tech-plumbing.png",
+      "webp": "glamorgan-tech-plumbing.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 2059274,
+      "webpBytes": 93640,
+      "changePct": -95.5
+    },
+    {
+      "source": "glamorgan-water-heater-reference.png",
+      "webp": "glamorgan-water-heater-reference.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 2270975,
+      "webpBytes": 148558,
+      "changePct": -93.5
+    },
+    {
+      "source": "homepage-christian-consultation.jpg",
+      "webp": "homepage-christian-consultation.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 339985,
+      "webpBytes": 195606,
+      "changePct": -42.5
+    },
+    {
+      "source": "homepage-crew-mike-nick-tylor-christian.jpg",
+      "webp": "homepage-crew-mike-nick-tylor-christian.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 430732,
+      "webpBytes": 288518,
+      "changePct": -33
+    },
+    {
+      "source": "homepage-crew-studio-mike-nick-tylor-christian.jpg",
+      "webp": "homepage-crew-studio-mike-nick-tylor-christian.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 266309,
+      "webpBytes": 132242,
+      "changePct": -50.3
+    },
+    {
+      "source": "homepage-mike-plumbing-repair.jpg",
+      "webp": "homepage-mike-plumbing-repair.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 276714,
+      "webpBytes": 146600,
+      "changePct": -47
+    },
+    {
+      "source": "homepage-nick-ac-visit.jpg",
+      "webp": "homepage-nick-ac-visit.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 369774,
+      "webpBytes": 228868,
+      "changePct": -38.1
+    },
+    {
+      "source": "homepage-tylor-heating-diagnostics.jpg",
+      "webp": "homepage-tylor-heating-diagnostics.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 318164,
+      "webpBytes": 179580,
+      "changePct": -43.6
+    },
+    {
+      "source": "mike-air-quality-consult.jpg",
+      "webp": "mike-air-quality-consult.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 380352,
+      "webpBytes": 246368,
+      "changePct": -35.2
+    },
+    {
+      "source": "mike-plumbing-faucet-inspection.jpg",
+      "webp": "mike-plumbing-faucet-inspection.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 300425,
+      "webpBytes": 166658,
+      "changePct": -44.5
+    },
+    {
+      "source": "mike-water-heater-inspection.jpg",
+      "webp": "mike-water-heater-inspection.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 280031,
+      "webpBytes": 156146,
+      "changePct": -44.2
+    },
+    {
+      "source": "mike-water-heater.jpg",
+      "webp": "mike-water-heater.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 271272,
+      "webpBytes": 140484,
+      "changePct": -48.2
+    },
+    {
+      "source": "mike-whole-home-air-cleaner.jpg",
+      "webp": "mike-whole-home-air-cleaner.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 267713,
+      "webpBytes": 136258,
+      "changePct": -49.1
+    },
+    {
+      "source": "nick-ductless-diagnostics.jpg",
+      "webp": "nick-ductless-diagnostics.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 272877,
+      "webpBytes": 145064,
+      "changePct": -46.8
+    },
+    {
+      "source": "nick-filter-consultation.jpg",
+      "webp": "nick-filter-consultation.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "originalBytes": 290539,
+      "webpBytes": 148644,
+      "changePct": -48.8
+    },
+    {
+      "source": "nick-indoor-ac-diagnostic.jpg",
+      "webp": "nick-indoor-ac-diagnostic.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 274688,
+      "webpBytes": 145214,
+      "changePct": -47.1
+    },
+    {
+      "source": "service-map-branded.png",
+      "webp": "service-map-branded.webp",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "originalBytes": 2334647,
+      "webpBytes": 1307016,
+      "changePct": -44
+    },
+    {
+      "source": "service-map-clean.png",
+      "webp": "service-map-clean.webp",
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "originalBytes": 1698488,
+      "webpBytes": 1199292,
+      "changePct": -29.4
+    },
+    {
+      "source": "tylor-air-filter.jpg",
+      "webp": "tylor-air-filter.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 312441,
+      "webpBytes": 166860,
+      "changePct": -46.6
+    },
+    {
+      "source": "tylor-furnace-maintenance.jpg",
+      "webp": "tylor-furnace-maintenance.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "originalBytes": 336433,
+      "webpBytes": 202204,
+      "changePct": -39.9
+    }
+  ],
+  "savingsBytes": 48590816,
+  "savingsPct": 78.5,
+  "responsiveVariants": {
+    "count": 20,
+    "bytes": 1162522
+  },
+  "displayAssets": {
+    "logo600Bytes": 278578,
+    "compass800Bytes": 393122
+  }
+}

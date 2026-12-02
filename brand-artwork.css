@@ -1,0 +1,227 @@
+/* Glamorgan section backgrounds.
+   Every section is painted from five layers (top to bottom):
+     --b-art2 / --b-art   cropped brand motifs (assets/brand-elements/trimmed)
+     --grain              canvas grain
+     --b-surface          tonal veil (semi-transparent when a texture shows through)
+     --b-photo            texture or photograph (wave pattern, chart, ocean)
+   Motifs are cropped to their visible artwork, so a size here is the size seen.
+   Placement rules: motifs sit in section padding bands or in measured empty zones,
+   and every placement is set per layout tier (>=1101, 801-1100, 601-800, <=600). */
+.gh-page{
+  --m-contour:url('/assets/brand-elements/trimmed/ocean-contour-wide.webp');
+  --m-contour-soft:url('/assets/brand-elements/trimmed/ocean-contour-wide-soft.webp');
+  --m-contour-dark:url('/assets/brand-elements/trimmed/ocean-contour-wide-dark.webp');
+  --m-arc:url('/assets/brand-elements/trimmed/compass-arc.webp');
+  --m-arc-soft:url('/assets/brand-elements/trimmed/compass-arc-soft.webp');
+  --m-arc-dark:url('/assets/brand-elements/trimmed/compass-arc-dark.webp');
+  --m-rigging:url('/assets/brand-elements/trimmed/sail-rigging.webp');
+  --m-rigging-soft:url('/assets/brand-elements/trimmed/sail-rigging-soft.webp');
+  --m-rigging-dark:url('/assets/brand-elements/trimmed/sail-rigging-dark.webp');
+  --m-routes:url('/assets/brand-elements/trimmed/chart-routes.webp');
+  --m-routes-soft:url('/assets/brand-elements/trimmed/chart-routes-soft.webp');
+  --m-corner:url('/assets/brand-elements/trimmed/brass-corner.webp');
+  --m-corner-dark:url('/assets/brand-elements/trimmed/brass-corner-dark.webp');
+  --m-crest:url('/assets/brand-elements/trimmed/foam-crest.webp');
+  --m-crest-soft:url('/assets/brand-elements/trimmed/foam-crest-soft.webp');
+  --m-crest-dark:url('/assets/brand-elements/trimmed/foam-crest-dark.webp');
+  --m-harbor:url('/assets/brand-elements/trimmed/harbor-lines.webp');
+  --m-harbor-dark:url('/assets/brand-elements/trimmed/harbor-lines-dark.webp');
+  --m-star:url('/assets/brand-elements/trimmed/north-star.webp');
+  --m-star-dark:url('/assets/brand-elements/trimmed/north-star-dark.webp');
+  --m-stitch:url('/assets/brand-elements/trimmed/sail-stitch.webp');
+  --m-stitch-soft:url('/assets/brand-elements/trimmed/sail-stitch-soft.webp');
+  --m-stitch-dark:url('/assets/brand-elements/trimmed/sail-stitch-dark.webp');
+  --m-coast:url('/assets/brand-elements/trimmed/coastal-contours.webp');
+  --m-coast-soft:url('/assets/brand-elements/trimmed/coastal-contours-soft.webp');
+  --m-coast-dark:url('/assets/brand-elements/trimmed/coastal-contours-dark.webp');
+  --m-divider:url('/assets/brand-elements/trimmed/brass-divider.webp');
+  --m-divider-dark:url('/assets/brand-elements/trimmed/brass-divider-dark.webp');
+  --m-wind:url('/assets/brand-elements/trimmed/wind-stream.webp');
+  --m-wind-dark:url('/assets/brand-elements/trimmed/wind-stream-dark.webp');
+  --img-chart:url('/assets/images/glamorgan-nautical-chart.webp');
+  --img-ocean:url('/assets/images/glamorgan-ocean-brand-background.webp');
+  --img-gradient:url('/assets/images/glamorgan-ocean-wave-gradient.webp');
+  --img-pattern:url('/assets/images/glamorgan-illustrated-wave-pattern.webp');
+  --img-compass:url('/assets/images/glamorgan-ornate-compass-800.webp');
+  --img-flourish:url('/assets/images/glamorgan-gold-wave-flourish.webp');
+  --harbor-svg:url('/assets/graphics/harbor-wave-lines.svg');
+  --seam-svg:url('/assets/graphics/sail-seam-lines.svg');
+  --rose-svg:url('/assets/graphics/compass-rose.svg');
+  /* Container edge, for anchoring art to the content column rather than the viewport edge. */
+  --edge:max(32px,calc(50vw - 668px));
+  /* Tonal veils laid over textures. Cream stays readable; textures show most where there is no text. */
+  --veil-cream:linear-gradient(100deg,#f3e7cbf7 0 46%,#efe0bdeb 72%,#e9dcb8d9);
+  --veil-cream-r:linear-gradient(260deg,#f3e7cbf7 0 40%,#efe0bdeb 70%,#e6dab5d6);
+  --veil-sand:linear-gradient(180deg,#efe2c4f5 0 55%,#eadcb8e0 85%,#e3d3aacc);
+  --veil-teal:linear-gradient(100deg,#d4e8e0f2 0 42%,#b2d8d0e0 72%,#94c6c2c7);
+  --veil-teal-low:linear-gradient(180deg,#d6e9e1f5 0 52%,#b4d9d1d9 80%,#8fc3bfb8);
+  --veil-navy:linear-gradient(100deg,#061b3af5 0 40%,#082a49e0 72%,#0b3d58c4);
+  --veil-deep:linear-gradient(180deg,#071f3ff0,#0a3653dc 70%,#0d5662c7);
+}
+
+/* ---------- Layer stack ---------- */
+.gh-page.direction-a main>section:not(.gh-final),.gh-page.inner-page main>section:not(.ip-closing){
+  position:relative;isolation:isolate;overflow:clip;
+  background-color:var(--b-base,#f1e4c6);
+  background-image:var(--b-art2,none),var(--b-art,none),var(--b-tex,none),var(--grain),var(--b-surface,none),var(--b-photo,none)!important;
+  background-size:var(--b-size2,auto),var(--b-size,auto),var(--b-tex-size,cover),auto,cover,var(--b-photo-size,cover),cover,cover,cover;
+  background-position:var(--b-pos2,center),var(--b-pos,center),var(--b-tex-pos,center),center,center,var(--b-photo-pos,center),center,center,center;
+  background-repeat:var(--b-rep2,no-repeat),var(--b-rep,no-repeat),no-repeat,repeat,no-repeat,var(--b-photo-rep,no-repeat),no-repeat,no-repeat,no-repeat;
+}
+
+/* Retire inherited ornamental pseudo-elements; the hero panel below is the only one re-enabled. */
+.gh-page.direction-a .gh-hero::after,.gh-page.direction-a .gh-trust::before,.gh-page.direction-a .gh-services::before,.gh-page.direction-a .gh-services::after,.gh-page.direction-a .gh-about::before,.gh-page.direction-a .gh-about::after,.gh-page.direction-a .gh-work::before,.gh-page.direction-a .gh-process::before,.gh-page.direction-a .gh-process::after,.gh-page.direction-a .gh-reviews::before,.gh-page.direction-a .gh-areas::before,.gh-page.direction-a .gh-areas::after,.gh-page.direction-a .concept-consult::before,.gh-page.direction-a .concept-consult::after,
+.gh-page.inner-page .ip-hero::after,.gh-page.inner-page .ip-story::before,.gh-page.inner-page .ip-story::after,.gh-page.inner-page .ip-more-section::before,.gh-page.inner-page .ip-more-section::after,.gh-page.inner-page .ip-related::before,.gh-page.inner-page .ip-related::after,.gh-page.inner-page .ip-editorial::before,.gh-page.inner-page .ip-editorial::after,.gh-page.inner-page .ip-features::before,.gh-page.inner-page .ip-features::after{display:none}
+
+/* ---------- Hero image panel (behind the photograph) ----------
+   The photo covers most of the panel; its motif sits in the strip below the photo. */
+.gh-page.direction-a .gh-hero::before,.gh-page.inner-page .ip-hero::before{
+  content:"";display:block;position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;opacity:1;z-index:-1;pointer-events:none;
+  clip-path:polygon(var(--p-top,67%) 0,100% 0,100% 100%,var(--p-bot,57%) 100%);
+  background-image:var(--p-art,none),var(--p-tint,linear-gradient(160deg,#0b4657e6,#061b3ae0)),var(--p-img,var(--img-pattern));
+  background-size:var(--p-art-size,auto 40px),cover,var(--p-img-size,cover);
+  background-position:var(--p-art-pos,right var(--edge) bottom 22px),center,var(--p-img-pos,center);
+  background-repeat:no-repeat;
+}
+
+/* =================================================================== HOME */
+.direction-a .gh-hero{--b-base:#f3e6c8;--b-surface:linear-gradient(100deg,#f8eed8f7 0 40%,#f1e3c3e6 62%,#ead9b3d0);--b-photo:var(--img-pattern);--b-photo-pos:left 30% bottom;
+  --p-top:66%;--p-bot:55%;--p-img:var(--img-pattern);--p-img-pos:70% center;--p-tint:linear-gradient(165deg,#0e5d6ad6,#0a3d58e6 60%,#061b3af0);--p-art:none}
+.direction-a .gh-trust{--b-base:#0b3751;--b-surface:linear-gradient(105deg,#071f3ff2,#0b3d58e0 55%,#0d5662d0);--b-photo:var(--img-gradient);--b-photo-pos:center 80%}
+.direction-a .gh-services{--b-base:#efe2c2;--b-surface:radial-gradient(ellipse 70% 80% at 12% 100%,#efe0bdb0,#f2e6caf2 70%),linear-gradient(#f2e6caf0,#f2e6caf0);--b-photo:var(--img-pattern);--b-photo-pos:center 70%;
+  --b-art:var(--m-rigging);--b-size:auto 300px;--b-pos:left calc(var(--edge) + 70px) bottom 40px}
+.direction-a .gh-about{--b-base:#104558;--b-surface:linear-gradient(110deg,#092b4cf5,#14606ee6 70%,#176774d9);--b-photo:var(--img-pattern);--b-photo-pos:center 30%;
+  --b-art:var(--m-crest-dark);--b-size:auto 78px;--b-pos:right var(--edge) bottom 14px}
+.direction-a .gh-work{--b-base:#c9e0d8;--b-surface:radial-gradient(ellipse 60% 70% at 88% 8%,#ffffff70,transparent 65%),radial-gradient(ellipse 55% 60% at 8% 100%,#7fbcb84d,transparent 70%),linear-gradient(170deg,#d9ebe2,#c3ddd5 60%,#b4d6ce);--b-photo:none;--b-art:none}
+.direction-a .gh-process{--b-base:#f1e5c8;--b-surface:linear-gradient(170deg,#f4e9cf,#ecdcb8 70%,#e5d4aa);
+  --b-art:var(--m-star);--b-size:auto 150px;--b-pos:right calc(var(--edge) + 10px) top 30px;--b-art2:var(--m-divider);--b-size2:auto 34px;--b-pos2:left var(--edge) bottom 30px}
+.direction-a .gh-team-feature{--b-base:#061b3a;--b-surface:linear-gradient(180deg,#071d38,#061b3a)}
+.direction-a .gh-team-feature-copy{background-image:var(--m-corner-dark),var(--grain),linear-gradient(180deg,#0a2a47,#071d38);background-size:auto 150px,auto,cover;background-position:right var(--edge) top 26px,center,center;background-repeat:no-repeat,repeat,no-repeat}
+.direction-a .gh-reviews{--b-base:#061b3a;--b-surface:linear-gradient(90deg,#061b3af5 0 38%,#061b3ad9 70%,#061b3ab8);--b-photo:var(--img-ocean);--b-photo-pos:center 72%;
+  --b-art:none;--b-size:auto 96px;--b-pos:left var(--edge) bottom 6px}
+.direction-a .gh-areas{--b-base:#eaeadb;--b-surface:radial-gradient(ellipse 34% 62% at 20% 50%,#ffffff8c,transparent 72%),radial-gradient(ellipse 40% 55% at 95% 100%,#e6a52e1f,transparent 70%),linear-gradient(95deg,#cfe6df 0%,#dcebe1 30%,#eee6cb 58%,#f3e6c8 100%);--b-photo:none;
+  --b-art:var(--m-corner);--b-size:auto 150px;--b-pos:right calc(var(--edge) - 20px) top 24px}
+.direction-a .concept-consult{--b-base:#0d5662;--b-surface:linear-gradient(115deg,#0b4657f2,#176774e0);--b-photo:var(--img-gradient);--b-photo-pos:center bottom;
+  --b-art:var(--m-contour-dark);--b-size:auto 70px;--b-pos:right var(--edge) bottom 18px}
+
+/* =================================================================== INNER PAGES: shared surfaces */
+.inner-page .ip-hero{--b-base:#f4e7c8;--b-surface:linear-gradient(100deg,#f8eed8f7 0 40%,#f1e3c3e6 62%,#ead9b3d0);--b-photo:var(--img-pattern);--b-photo-pos:left 30% bottom}
+.inner-page .ip-features{--b-base:#0b3751;--b-surface:linear-gradient(105deg,#071f3ff0,#0b3d58dc 55%,#0d5662c8);--b-photo:var(--img-gradient);--b-photo-pos:center 85%}
+.inner-page .ip-story:not(.ip-story-tint){--b-base:#efe0bd;--b-surface:var(--veil-cream);--b-photo:var(--img-pattern);--b-photo-pos:center 60%}
+.inner-page .ip-story-tint{--b-base:#b4d8d0;--b-surface:radial-gradient(ellipse 50% 60% at 12% 0%,#ffffff6e,transparent 70%),radial-gradient(ellipse 45% 60% at 100% 100%,#4fa9a844,transparent 72%),linear-gradient(120deg,#d2e7df,#a9d2cb 70%,#9dccc6);--b-photo:none}
+.inner-page .ip-story:not(.ip-story-tint):nth-of-type(5){--b-base:#0a4059;--b-surface:var(--veil-deep);--b-photo:var(--img-chart);--b-photo-pos:center 40%}
+.inner-page .ip-more-section{--b-base:#e9dcb6;--b-surface:radial-gradient(ellipse 45% 75% at 100% 0%,#e6a52e2e,transparent 70%),radial-gradient(ellipse 50% 70% at 0% 100%,#39aebb38,transparent 72%),linear-gradient(180deg,#f1e4c3 0%,#e8d8ae 42%,#dde0bd 76%,#cde0d3 100%);--b-photo:none}
+.inner-page .ip-related{--b-base:#c9e0d9;--b-surface:radial-gradient(ellipse 55% 60% at 90% 0%,#ffffff6e,transparent 68%),radial-gradient(ellipse 50% 65% at 6% 100%,#4fa9a840,transparent 72%),linear-gradient(180deg,#d6e8df 0%,#c4dfd6 55%,#b1d4cc 100%);--b-photo:none;--b-art:none}
+.inner-page .ip-editorial:not(.ip-contact){--b-base:#d3e6df;--b-surface:radial-gradient(ellipse 55% 60% at 92% 0%,#ffffff6e,transparent 68%),radial-gradient(ellipse 50% 65% at 6% 100%,#4fa9a838,transparent 72%),linear-gradient(180deg,#dbebe3,#c9e1d8 60%,#b9d9d0);--b-photo:none}
+.inner-page .ip-reviews{--b-base:#d3e6df;--b-surface:radial-gradient(ellipse 55% 45% at 92% 0%,#ffffff70,transparent 68%),radial-gradient(ellipse 50% 50% at 4% 100%,#4fa9a838,transparent 72%),linear-gradient(180deg,#dcebe3,#cbe2d9 55%,#bad9d0);--b-photo:none}
+.inner-page .ip-areas{--b-base:#eaeadb;--b-surface:radial-gradient(ellipse 34% 62% at 78% 50%,#ffffff8c,transparent 72%),radial-gradient(ellipse 40% 55% at 0% 100%,#e6a52e1f,transparent 70%),linear-gradient(95deg,#f2e6c8 0%,#eee6cb 42%,#dcebe1 72%,#cfe6df 100%);--b-photo:none}
+.inner-page .ip-contact{--b-base:#efe2c3;--b-surface:var(--veil-cream);--b-photo:var(--img-pattern);--b-photo-pos:center bottom}
+
+/* Default accents: a motif in the bottom padding band of each story and section. Pages vary them below. */
+.inner-page .ip-story,.inner-page .ip-more-section,.inner-page .ip-related,.inner-page .ip-editorial{--b-size:auto 56px;--b-pos:left var(--edge) bottom 22px}
+
+/* ---------- Per page ---------- */
+/* Air conditioning: cool air, open water. */
+.page-ac .ip-hero{--p-img:var(--img-gradient);--p-img-pos:center bottom;--p-tint:linear-gradient(165deg,#0877a8b0,#0a3d58d9 55%,#061b3ae6);--p-art:var(--m-harbor-dark)}
+.page-ac .ip-story:nth-of-type(3){--b-art:none;--b-size:auto 80px;--b-pos:left var(--edge) bottom 10px}
+.page-ac .ip-story-tint{--b-art:var(--m-crest-soft)}
+.page-ac .ip-more-section{--b-art:var(--m-star);--b-size:auto 118px;--b-pos:right var(--edge) top 24px}
+
+/* Heating: warm brass, chart work. */
+.page-heating .ip-hero{--p-img:var(--img-chart);--p-img-pos:65% center;--p-tint:linear-gradient(165deg,#061b3a66,#061b3ab3);--p-art:var(--m-divider-dark)}
+.page-heating .ip-story:nth-of-type(3){--b-art:var(--m-contour)}
+.page-heating .ip-story-tint{--b-art:var(--m-divider)}
+.inner-page.page-heating .ip-story:nth-of-type(5){--b-art:none}
+.page-heating .ip-more-section{--b-art:var(--m-corner);--b-size:auto 118px;--b-pos:right var(--edge) top 22px}
+
+/* Indoor air quality: wind and rigging. */
+.page-air .ip-hero{--p-img:var(--img-pattern);--p-img-pos:30% center;--p-tint:linear-gradient(165deg,#39aebbb3,#0d5662d9 55%,#061b3ae0);--p-art:var(--m-wind-dark);--p-art-size:auto 60px;--p-art-pos:right var(--edge) bottom 12px}
+.page-air .ip-story:nth-of-type(3){--b-art:none}
+.page-air .ip-story-tint{--b-art:none}
+.inner-page.page-air .ip-story:nth-of-type(5){--b-art:var(--m-divider-dark)}
+.page-air .ip-more-section{--b-art:none;--b-size:auto 100px;--b-pos:right var(--edge) top 26px}
+
+/* Ductless: foam crests and coastal lines. */
+.page-ductless .ip-hero{--p-img:var(--img-ocean);--p-img-pos:right center;--p-tint:linear-gradient(165deg,#0d566299,#061b3acc);--p-art:var(--m-crest-dark);--p-art-size:auto 54px}
+.page-ductless .ip-story:nth-of-type(3){--b-art:var(--m-crest)}
+.page-ductless .ip-story-tint{--b-art:none}
+.inner-page.page-ductless .ip-story:nth-of-type(5){--b-art:var(--m-contour-dark)}
+.page-ductless .ip-more-section{--b-art:none;--b-size:auto 110px;--b-pos:right var(--edge) top 24px}
+
+/* Plumbing: water, routes and the coastline. */
+.page-plumbing .ip-hero{--p-img:var(--img-gradient);--p-img-pos:30% center;--p-tint:linear-gradient(165deg,#061b3a80,#061b3ad0);--p-art:var(--m-contour-dark)}
+.page-plumbing .ip-story:nth-of-type(3){--b-art:var(--m-divider)}
+.page-plumbing .ip-story-tint{--b-art:var(--m-contour)}
+.inner-page.page-plumbing .ip-story:nth-of-type(5){--b-art:var(--m-crest-dark)}
+.page-plumbing .ip-more-section{--b-art:none}
+
+/* Other services: compass and sailcloth. */
+.page-other .ip-hero{--p-img:var(--img-chart);--p-img-pos:30% center;--p-tint:linear-gradient(165deg,#0d566299,#061b3ab3);--p-art:var(--m-harbor-dark)}
+.page-other .ip-story:nth-of-type(3){--b-art:none;--b-size:auto 80px;--b-pos:left var(--edge) bottom 10px}
+.page-other .ip-story-tint{--b-art:var(--m-contour)}
+
+/* Promotions: brass and a bright star. */
+.page-promotions .ip-hero{--p-img:var(--img-pattern);--p-img-pos:center;--p-tint:linear-gradient(165deg,#061b3a99,#061b3ae0);--p-art:var(--m-divider-dark)}
+.page-promotions .ip-features{--b-art:none}
+.page-promotions .ip-more-section{--b-art:var(--m-corner);--b-size:auto 118px;--b-pos:right var(--edge) top 22px}
+
+/* Blog: the chart table. */
+.page-blog .ip-hero{--p-img:var(--img-ocean);--p-img-pos:center 30%;--p-tint:linear-gradient(165deg,#061b3a66,#061b3ac0);--p-art:var(--m-harbor-dark)}
+.page-blog .ip-editorial:not(.ip-contact){--b-surface:linear-gradient(170deg,#f2e6cb,#e9d8b2 70%,#e0cda2);--b-art:var(--m-contour);--b-art2:none;--b-size2:auto 96px;--b-pos2:right var(--edge) top 30px}
+
+/* Reviews: sailcloth and harbour lines. */
+.page-reviews .ip-hero{--p-img:var(--img-chart);--p-img-pos:70% center;--p-tint:linear-gradient(165deg,#0877a866,#061b3ac0);--p-art:var(--m-crest-dark);--p-art-size:auto 54px}
+.page-reviews .ip-reviews{--b-art:none;--b-art2:var(--m-stitch);--b-size2:auto 130px;--b-pos2:right var(--edge) top 20px}
+
+/* Service areas: the compass rose. */
+.page-areas .ip-hero{--p-img:var(--img-gradient);--p-img-pos:center;--p-tint:linear-gradient(165deg,#0d5662b3,#061b3ad9);--p-art:var(--m-contour-dark)}
+.page-areas .ip-areas{--b-art:var(--m-corner);--b-size:auto 140px;--b-pos:right var(--edge) top 22px;--b-art2:none;--b-size2:auto 130px;--b-pos2:right 0 bottom 0}
+
+/* Contact: a calm harbour. */
+.page-contact .ip-hero{--p-img:var(--img-pattern);--p-img-pos:70% center;--p-tint:linear-gradient(165deg,#0877a880,#061b3ad0);--p-art:var(--m-crest-dark);--p-art-size:auto 54px}
+.inner-page.page-contact .ip-contact{--b-art:var(--m-coast-soft);--b-size:auto 300px;--b-pos:left 0 bottom 0;--b-art2:var(--m-star);--b-size2:auto 110px;--b-pos2:right var(--edge) top 24px}
+@media(max-width:1100px){.inner-page.page-contact .ip-contact{--b-art:none;--b-size:auto 48px;--b-pos:left var(--edge) bottom 20px}}
+
+
+/* =================================================================== TIERS */
+/* Tablet landscape: columns narrow, so interior motifs shrink. */
+@media(max-width:1100px){
+  .direction-a .gh-services{--b-size:auto 240px;--b-pos:left calc(var(--edge) + 20px) bottom 30px}
+  .direction-a .gh-areas{--b-size:auto 96px;--b-pos:right 12px top 12px}
+}
+/* Stacked layouts. */
+@media(max-width:800px){
+  .gh-page.inner-page .ip-hero::before{clip-path:polygon(0 calc(100% - 260px),100% calc(100% - 330px),100% 100%,0 100%)}
+  .gh-page.direction-a .gh-hero::before{clip-path:polygon(0 calc(100% - 330px),100% calc(100% - 400px),100% 100%,0 100%)}
+  .gh-page.inner-page .ip-hero::before,.gh-page.direction-a .gh-hero::before{background-image:var(--p-tint,none),var(--p-img,var(--img-pattern));background-size:cover,cover;background-position:center,var(--p-img-pos,center)}
+  .direction-a .gh-areas,.inner-page .ip-areas{--b-surface:linear-gradient(170deg,#d6e9e4f2,#f4e7caf2 60%)}
+  .direction-a .gh-services{--b-art:none;--b-size:auto 46px;--b-pos:left var(--edge) bottom 16px}
+  .direction-a .gh-areas{--b-art:var(--m-contour);--b-size:auto 46px;--b-pos:left var(--edge) bottom 16px}
+  .inner-page .ip-story,.inner-page .ip-more-section,.inner-page .ip-related,.inner-page .ip-editorial{--b-size:auto 48px;--b-pos:left var(--edge) bottom 20px}
+  .page-ac .ip-more-section,.page-heating .ip-more-section,.page-air .ip-more-section,.page-ductless .ip-more-section,.page-plumbing .ip-more-section,.page-promotions .ip-more-section{--b-size:auto 64px;--b-pos:right 12px top 12px}
+  .page-reviews .ip-reviews{--b-size2:auto 80px;--b-pos2:right 10px top 10px}
+  .inner-page.page-contact .ip-contact{--b-size2:auto 64px;--b-pos2:right 10px top 12px}
+  .page-blog .ip-editorial:not(.ip-contact){--b-size2:auto 60px;--b-pos2:right 12px top 14px}
+  .page-areas .ip-areas{--b-size:auto 80px;--b-pos:right 10px top 10px;--b-size2:auto 110px}
+  .page-promotions .ip-features{--b-art:none}
+  .direction-a .gh-process{--b-size:auto 90px;--b-pos:right 10px top 14px}
+  .direction-a .gh-about{--b-size:auto 44px;--b-pos:right var(--edge) bottom 10px}
+  .direction-a .gh-team-feature-copy{background-size:auto 84px,auto,cover;background-position:right 14px top 12px,center,center}
+}
+@media(max-width:600px){
+  .gh-page.inner-page .ip-hero::before{clip-path:polygon(0 calc(100% - 190px),100% calc(100% - 240px),100% 100%,0 100%)}
+  .gh-page.direction-a .gh-hero::before{clip-path:polygon(0 calc(100% - 300px),100% calc(100% - 350px),100% 100%,0 100%)}
+  .inner-page .ip-story,.inner-page .ip-more-section,.inner-page .ip-related,.inner-page .ip-editorial,.direction-a .gh-services,.direction-a .gh-areas,.direction-a .gh-work{--b-size:auto 36px;--b-pos:left var(--edge) bottom 16px}
+  .page-ac .ip-story:nth-of-type(3),.page-air .ip-story-tint,.page-other .ip-story:nth-of-type(3),  .direction-a .concept-consult{--b-size:auto 40px;--b-pos:right var(--edge) bottom 12px}
+  .direction-a .gh-about{--b-size:auto 38px;--b-pos:right 16px top 14px}
+  .direction-a .gh-reviews{--b-size:auto 56px;--b-pos:left var(--edge) bottom 4px}
+  .direction-a .gh-process{--b-size:auto 64px;--b-pos:right 8px top 10px;--b-size2:auto 24px;--b-pos2:left var(--edge) bottom 20px}
+  .direction-a .gh-team-feature-copy{background-size:auto 80px,auto,cover;background-position:right 12px top 12px,center,center}
+  .page-ac .ip-more-section,.page-heating .ip-more-section,.page-air .ip-more-section,.page-ductless .ip-more-section,.page-plumbing .ip-more-section,.page-promotions .ip-more-section{--b-size:auto 48px;--b-pos:right 8px top 10px}
+  .page-reviews .ip-reviews,.inner-page.page-contact .ip-contact,.page-blog .ip-editorial:not(.ip-contact){--b-size2:auto 48px;--b-pos2:right 8px top 10px}
+  .page-areas .ip-areas{--b-size:auto 56px;--b-pos:right 8px top 8px;--b-size2:auto 90px}
+  .inner-page.page-contact .ip-contact{--b-art:none}
+}
+
+
+

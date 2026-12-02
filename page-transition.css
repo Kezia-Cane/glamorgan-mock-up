@@ -1,0 +1,37 @@
+/* Branded curtain between pages (see page-transition.js). Reuses the home intro curtain look. */
+.pt-curtain{z-index:1000}
+.pt-curtain.is-instant .intro-curtain-mark{animation:none}
+.pt-curtain.is-covering{transform:translateY(100%);transition:transform .6s cubic-bezier(.76,0,.24,1)}
+.pt-curtain.is-covering.is-closed{transform:translateY(0)}
+.pt-curtain.is-covering .intro-curtain-mark{animation:curtain-mark-in .5s .18s both cubic-bezier(.22,.61,.36,1)}
+
+/* Painted before the destination page's scripts run, so its unanimated content never flashes.
+   It matches the curtain exactly and is replaced by it on the same frame. A failsafe clears it. */
+html.pt-arriving{background:#092b4c;overflow:hidden}
+html.pt-arriving::before,html.pt-arriving::after{content:"";position:fixed;z-index:1001;pointer-events:none;animation:pt-failsafe .01s 5s forwards}
+html.pt-arriving::before{inset:0;background:linear-gradient(#e5b84fcc,#e5b84fcc) 0 16%/100% 1px no-repeat,linear-gradient(#e5b84f59,#e5b84f59) 0 84%/100% 1px no-repeat,linear-gradient(145deg,#061d32 0%,#092b4c 58%,#0d5662 100%)}
+html.pt-arriving::after{left:50%;top:50%;width:min(410px,75vw);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #e5b84f55;border-radius:50%;box-shadow:0 0 0 18px #318c9112,0 0 0 36px #e5b84f0d;background:url('/assets/images/glamorgan-sailboat-logo-transparent-600.webp') center/min(230px,48vw) no-repeat}
+html.pt-home-intro::after{display:none} /* the home intro animates its own mark in */
+@keyframes pt-failsafe{to{opacity:0;visibility:hidden}}
+
+/* Inner pages: the navbar and hero wait under the curtain, then animate in as it lifts. */
+.inner-page.intro-pending .gh-utility,.inner-page.intro-pending .gh-header{opacity:0;transform:translateY(-16px)}
+.inner-page.intro-pending .ip-hero-copy>*{opacity:0;transform:translateY(22px)}
+.inner-page.intro-pending .ip-hero-image{opacity:0;transform:translateY(24px) scale(.985)}
+.inner-page.intro-complete .gh-utility{animation:nav-drop-in .55s .04s both cubic-bezier(.22,.61,.36,1)}
+.inner-page.intro-complete .gh-header{animation:nav-drop-in .7s .12s both cubic-bezier(.22,.61,.36,1)}
+.inner-page.intro-complete .ip-hero-copy>*{animation:hero-item-in .66s both cubic-bezier(.22,.61,.36,1)}
+.inner-page.intro-complete .ip-hero-copy>:nth-child(1){animation-delay:.16s}
+.inner-page.intro-complete .ip-hero-copy>:nth-child(2){animation-delay:.22s}
+.inner-page.intro-complete .ip-hero-copy>:nth-child(3){animation-delay:.3s}
+.inner-page.intro-complete .ip-hero-copy>:nth-child(4){animation-delay:.4s}
+.inner-page.intro-complete .ip-hero-copy>:nth-child(n+5){animation-delay:.5s}
+.inner-page.intro-complete .ip-hero-image{animation:hero-photo-in .9s .26s both cubic-bezier(.22,.61,.36,1)}
+
+@media(prefers-reduced-motion:reduce){
+  html.pt-arriving{overflow:auto}
+  html.pt-arriving::before,html.pt-arriving::after{display:none}
+  .pt-curtain{display:none}
+  .inner-page.intro-pending .gh-utility,.inner-page.intro-pending .gh-header,.inner-page.intro-pending .ip-hero-copy>*,.inner-page.intro-pending .ip-hero-image{opacity:1;transform:none}
+  .inner-page.intro-complete .gh-utility,.inner-page.intro-complete .gh-header,.inner-page.intro-complete .ip-hero-copy>*,.inner-page.intro-complete .ip-hero-image{animation:none}
+}
